@@ -1,0 +1,1572 @@
+<!doctype html>
+<html class="no-js" lang="en">
+    <head>
+        <!-- title -->
+        <title>LegalColonialOntology (LeCO) — Project documentation</title>
+        <!-- description -->
+        <meta name="description" content="LeCO: a semantic ontology for colonial legal documents, built with eXtreme Design (XD).">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
+        <!-- animation -->
+        <link rel="stylesheet" href="css/animate.css" />
+        <!-- bootstrap -->
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <!-- et line icon -->
+        <link rel="stylesheet" href="css/et-line-icons.css" />
+        <!-- font-awesome icon -->
+        <link rel="stylesheet" href="css/font-awesome.min.css" />
+        <!-- owl carousel -->
+        <link rel="stylesheet" href="css/owl.transitions.css" />
+        <link rel="stylesheet" href="css/owl.carousel.css" />
+        <!-- magnific popup -->
+        <link rel="stylesheet" href="css/magnific-popup.css" />
+        <!-- style -->
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- responsive css -->
+        <link rel="stylesheet" href="css/responsive.css" />
+        <!--[if IE]>
+            <script src="js/html5shiv.js"></script>
+        <![endif]-->
+        <style>
+            pre.sparql { background: #2b2b2b; color: #e8e8e8; padding: 20px; font-size: 12.5px; line-height: 1.6; overflow-x: auto; border-radius: 2px; }
+            pre.sparql .kw { color: #e0ac3a; }
+            .cq-item { border-top: 1px solid #e5e5e5; padding: 18px 0; }
+            .cq-item:last-child { border-bottom: 1px solid #e5e5e5; }
+            .ontology-table td, .ontology-table th { vertical-align: top; }
+            .quality-evolution-table { width: 100% !important; font-size: 15px; }
+            .quality-evolution-table th, .quality-evolution-table td { padding: 14px 16px; vertical-align: top; }
+            .quality-evolution-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+            .ontology-diagram { width: 100%; height: auto; }
+            /* fixed, modest spacing instead of the theme's width-relative margin-nineteen (10%),
+               which stacked with section padding and produced oversized gaps between sections */
+            .tight-block { margin-top: 22px !important; margin-bottom: 22px !important; }
+            /* ochre palette (replaces the theme's default pink accent on this page only) */
+            .fast-pink-text { color: #c8860a !important; }
+            .bg-fast-pink { background: #c8860a !important; }
+            #accordion-methodology .panel-title { background-color: #c8860a !important; transition: background-color .2s ease; }
+            #accordion-methodology .panel-heading:hover .panel-title { background-color: #a66f08 !important; }
+            #accordion-methodology .panel-default { border: none !important; margin-bottom: 4px; }
+            #accordion-ontology .panel-title { background-color: #8f6110 !important; transition: background-color .2s ease; }
+            #accordion-ontology .panel-heading:hover .panel-title { background-color: #75500d !important; }
+            #accordion-ontology .panel-default { border: none !important; margin-bottom: 4px; }
+            .section-tabs { display: flex; flex-wrap: wrap; justify-content: center; }
+            #treatments .section-tabs { margin-bottom: 35px !important; }
+            .section-tabs > li { float: none !important; margin: 3px !important; }
+            .section-tabs > li > a { background-color: #f0dfb5 !important; color: #5a4212 !important; border: none !important; border-radius: 2px; padding: 8px 14px !important; transition: background-color .2s ease, color .2s ease; }
+            .section-tabs > li > a:hover { background-color: #8f6110 !important; color: #fff !important; }
+            .section-tabs > li.active > a, .section-tabs > li.active > a:focus { background-color: #8f6110 !important; color: #fff !important; }
+            .example-box { background: #faf6ec; border-left: 4px solid #c8860a; padding: 18px 22px; margin: 22px 0; }
+            .example-box .example-label { text-transform: uppercase; letter-spacing: 1px; font-size: 11px; color: #8f6110; font-weight: 700; display: block; margin-bottom: 12px; }
+            .example-box blockquote { border-left: 3px solid #d8c9a3; margin: 8px 0; padding: 4px 16px; font-style: italic; color: #555; font-size: 14px; }
+            .example-box table { background: #fff; font-size: 13px; }
+            .example-box pre { background: #2b2b2b; color: #e8e8e8; padding: 16px; font-size: 12px; line-height: 1.5; overflow-x: auto; border-radius: 2px; }
+            .example-box .flow { background: #2b2b2b; color: #e8e8e8; padding: 16px; font-size: 12.5px; line-height: 1.7; overflow-x: auto; border-radius: 2px; white-space: pre; font-family: monospace; }
+            /* #treatments and #cqs tab panes hold variable-height text (incl. SPARQL blocks) that
+               can exceed the theme's 550px card assumption; the default absolute/translateY(-50%)
+               centering then overflows upward and covers the tab nav, blocking clicks. Force normal
+               document flow instead. */
+            #treatments .treatments-box-text, #cqs .treatments-box-text { min-height: 0; border: none; }
+            #treatments .treatments-box-text-sub, #cqs .treatments-box-text-sub { position: static; transform: none; }
+            /* "Alcance y principios": vertically center the image against the text column on desktop */
+            @media (min-width: 992px) {
+                .about-row { display: flex; align-items: center; }
+                .about-row::before, .about-row::after { display: none; }
+                .about-row .about-img { transform: translateY(-40px); }
+            }
+            .about-row .about-img { width: 100%; margin: 0 auto; }
+            /* ES | EN switch: floating box fixed to the bottom-left corner, outside the navbar
+               (the scroll-to-top arrow sits bottom-right). */
+            .lang-switch { position: fixed; left: 20px; bottom: 20px; z-index: 9999; display: inline-flex; border: 1.5px solid #c8860a; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-family: inherit; line-height: 1; }
+            .lang-switch > a { display: inline-block; padding: 9px 13px; color: #c8860a; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+            .lang-switch > a:hover { background: #f0dfb5; color: #8f6110; }
+            .lang-switch > a.lang-current { background: #c8860a; color: #fff; pointer-events: none; }
+            @media (max-width: 767px) { .lang-switch { left: 12px; bottom: 12px; } .lang-switch > a { padding: 8px 11px; } }
+        </style>
+    </head>
+    <body>
+        <!-- navigation -->
+        <nav class="navbar no-margin-bottom alt-font without-button">
+            <div class="container navigation-menu">
+                <div class="row">
+                    <div class="col-lg-2 col-md-2 navbar-header">
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        <a class="navbar-brand inner-link text-uppercase alt-font font-weight-600 letter-spacing-2" href="#home">LeCO</a>
+                    </div>
+                    <div class="col-lg-10 col-md-9 col-sm-9 collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                        <ul class="nav navbar-nav">
+                            <li><a href="#introduction" class="inner-link">Introduction</a></li>
+                            <li><a href="#about" class="inner-link">Project</a></li>
+                            <li><a href="#methodology" class="inner-link">Methodology</a></li>
+                            <li><a href="#treatments" class="inner-link">Pipeline</a></li>
+                            <li><a href="#ontology" class="inner-link">Ontology</a></li>
+                            <li><a href="#contact" class="inner-link">Query</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- end navigation -->
+        <!-- language switch -->
+        <div class="lang-switch alt-font" role="navigation" aria-label="Language / Idioma"><a href="leco.html" hreflang="es" lang="es">ES</a><a href="leco-en.html" class="lang-current" hreflang="en" lang="en">EN</a></div>
+        <!-- end language switch -->
+        <!-- slider -->
+        <section id="home" class="no-padding">
+            <div class="owl-slider-full owl-carousel owl-theme light-pagination square-pagination dark-pagination-without-next-prev-arrow main-slider">
+                <!-- slider item -->
+                <div class="item owl-bg-img" style="background-image: url('img/hero.jpg');">
+                    <div class="opacity-medium bg-dark-gray"></div>
+                    <div class="container full-screen position-relative">
+                        <div class="col-md-12 slider-typography text-left">
+                            <div class="slider-text-middle-main">
+                                <div class="slider-text-middle slider-typography-option3">
+                                    <div class="col-md-1 no-padding">
+                                        <div class="bg-fast-pink separator-line-medium-thick"></div>
+                                    </div>
+                                    <div class="col-md-11 no-padding">
+                                        <p class="white-text text-uppercase letter-spacing-2 light-gray-text alt-font margin-four no-margin-lr no-margin-top">A semantic ontology for colonial legal documents</p>
+                                        <span class="white-text font-weight-800 letter-spacing-3 alt-font text-uppercase xs-title-extra-large">LegalColonial<br>Ontology<br>(LeCO)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end slider item -->
+            </div>
+        </section>
+        <!-- end slider -->
+        <!-- introduction section -->
+        <section id="introduction" class="wow fadeIn">
+            <div class="container">
+                <!-- section title -->
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">01</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Introduction</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 col-sm-12">
+                        <span class="text-extra-large margin-ten no-margin-lr no-margin-top display-inline-block alt-font black-text">LegalColonialOntology (LeCO) is an ontology for the semantic analysis of colonial legal documents.</span>
+                        <p class="text-medium"><strong>Origin and contribution.</strong> LeCO was built from documents held by the Archivo Histórico Regional de Boyacá (Tunja, Boyacá, Colombia), digitised in partnership with Neogranadina, with the support of the University of California, Santa Barbara, and the Yale University Library Digital Humanities Laboratory. The documents are hosted on <a href="https://zasqua.org" target="_blank" rel="noopener">Zasqua</a>, whose catalogues and descriptions are openly accessible. Studying them led to the proposal for this ontology, whose main contribution is the legal-historical distinctions needed to represent the colonial administration of justice, connected to RiC-O, CIDOC CRM, PROV-O, SKOS and OWL-Time.</p>
+                        <p class="text-medium"><strong>How it was built.</strong> The design followed the eXtreme Design (XD) methodology: collaborative, incremental and modular development, driven by requirements and tests, that reuses existing ontology patterns and resources. The starting point was a set of concrete historiographical problems and a controlled documentary case, the council record <em>cab-001-002</em> about Juan de Pineda (1547), which served as the <em>gold standard</em>. Its archival narrative was broken down into TEI segments, entities, jurisdictional acts, roles, jurisdictions, historical concepts, evidence and relations; those needs were phrased as Competency Questions (CQs), the design decisions were tested with RDF, SPARQL and SHACL, and the resulting patterns were carried over to the rest of the corpus.</p>
+                        <p class="text-medium"><strong>How it evolved.</strong> The ontology matured through cycles of testing and refactoring. The 37 domain CQs reached functional coverage, and a subset of 12 core CQs became the minimum regression suite. Quality control ended up organised into three SHACL profiles: <strong>CORE</strong> for structural integrity, <strong>QUALITY</strong> for historically legitimate incompleteness and <strong>STRICT</strong> for <em>fixtures</em> and <em>gold standards</em>. This separation was decisive: in a fragmentary source, the absence of an authority, a jurisdiction or a participant was no longer treated as a data error.</p>
+                        <p class="text-medium"><strong>Current result.</strong> A reproducible pipeline — sources and metadata → source TEI → curated TEI-LeCO → per-document RDF → SHACL → reasoning → knowledge graph → SPARQL and query interface. All 19 processable documents conform to CORE, both individually and as a whole. The corpus graph holds 11,012 base triples in 19 named graphs; once the ontology is added and the OWL-RL inferences are materialised, the reasoned graph reaches 23,945 triples.</p>
+                        <div class="text-center margin-ten no-margin-lr">
+                            <a class="highlight-button-black-border btn btn-small button" href="https://zasqua.org/co-ahrb/" target="_blank" rel="noopener">View the collection on Zasqua</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end introduction section -->
+        <!-- about section -->
+        <section id="about" class="wow fadeIn bg-gray">
+            <div class="container">
+                <!-- section title -->
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">02</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Scope and principles</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <!-- text -->
+                <div class="row about-row">
+                    <div class="col-md-6 col-sm-12 sm-margin-eleven sm-no-margin-lr text-center">
+                        <img src="img/intro.jpg" alt="Colonial legal documents" class="img-responsive about-img">
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <span class="text-extra-large margin-ten no-margin-lr no-margin-top display-inline-block alt-font black-text">Digitisation is not enough: without a knowledge graph, colonial legal documents remain hard to access.</span>
+                        <p class="text-medium">Colonial legal documents hold valuable information for understanding the social and political dynamics of the territories that today make up Latin America. However, one of the most significant challenges in the Global South has been getting their digitisation under way: many of these documents are held by local archives or institutions that lack the resources to digitise them, catalogue them and extract their information.</p>
+                        <p class="text-medium">As a result, many preservation efforts today stop at producing images of the documents. Unless these sources are turned into knowledge graphs, they remain isolated objects that are hard to access for the general public and researchers alike. LeCO was born from that need.</p>
+                        <ul class="text-medium">
+                            <li><strong>Jurisdiction is not place.</strong> It is modelled as a legal entity separate from places.</li>
+                            <li><strong>Person, office and procedural role are distinct entities.</strong> Juan de Pineda is a person; Alcalde is an office; Appellant is a contextual role.</li>
+                            <li><strong>Explicit evidence ≠ inference.</strong> Every interpretation is linked to a text fragment, its basis and, where relevant, a confidence score and human validation.</li>
+                            <li><strong>Missing information ≠ error.</strong> Fragmentary sources are represented as incomplete; the graph is never filled in with guesses.</li>
+                        </ul>
+                        <p class="text-medium">Everything — ontology, corpus, pipeline, SHACL profiles and queries — is available in the project repository on GitHub.</p>
+                        <div class="text-center margin-ten no-margin-lr">
+                            <a class="highlight-button-black-border btn btn-small button" href="https://github.com/csalguero10/LegalColonialOntology-LeCO" target="_blank" rel="noopener">View repository</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- end text -->
+            </div>
+        </section>
+        <!-- about section -->
+        <!-- methodology section -->
+        <section id="methodology" class="wow fadeIn">
+            <div class="container">
+                <!-- section title -->
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">03</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Methodology: eXtreme Design (XD)</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 col-sm-12">
+                        <p class="text-medium">eXtreme Design (XD) is a collaborative, incremental, iterative, modular and test-driven method for pattern-based ontology design: it breaks the problem into small requirements, expresses them as stories and Competency Questions, looks for reusable design solutions, produces modules, tests them and continuously reintegrates them. LeCO grouped its 12 original tasks into five phases, each documented below.</p>
+                        <div class="panel-group accordion-style2 no-margin-bottom" id="accordion-methodology">
+                            <!-- accordion item -->
+                            <div class="panel panel-default no-border">
+                                <div class="panel-heading padding-three active-accordion">
+                                    <a data-toggle="collapse" data-parent="#accordion-methodology" href="#xd-phase1"><h4 class="panel-title">XD phase 1 — Entering the legal-historical context<span class="pull-right"><i class="fa fa-minus"></i></span></h4></a>
+                                </div>
+                                <div id="xd-phase1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <p><strong>Task XD 1 — Get into the project context.</strong> Study of the historiographical problem, jurisdictional culture, legal pluralism and documentary architecture. Decisive premise: Ancien Régime legal documents must not be read as a modern system of homogeneous rules — justice, authority, doctrine, custom and local practices could all converge in a single proceeding.</p>
+                                        <p>This led to a three-layer epistemological architecture: <strong>1) cataloguing/archive</strong> (reference code, repository, date — never mixed with legal inferences), <strong>2) text/evidence</strong> (TEI transcription, segments, mentions — annotating does not rewrite the source) and <strong>3) historical-semantic interpretation</strong> (roles, relations, jurisdiction, provenance — every inference must state its basis and evidence).</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end accordion item -->
+                            <!-- accordion item -->
+                            <div class="panel panel-default no-border no-margin-top">
+                                <div class="panel-heading padding-three">
+                                    <a data-toggle="collapse" data-parent="#accordion-methodology" href="#xd-phase2"><h4 class="panel-title">XD phase 2 — Corpus, requirement stories and gold standard<span class="pull-right"><i class="fa fa-plus"></i></span></h4></a>
+                                </div>
+                                <div id="xd-phase2" class="panel-collapse collapse">
+                                    <div class="panel-body">
+                                        <p><strong>Tasks 2-3 — Collect requirement stories / Select a story.</strong> The pilot corpus was organised around the cabildo (town council) collection: 20 documentary units, 19 with a usable transcription, each packaged as four artefacts (metadata.json, tei.xml, annotations.csv, relations.csv).</p>
+                                        <p>cab-001-002 was chosen as the first modelling story — a Cabildo official is sanctioned, appeals to the Real Audiencia, invokes his appointment as Procurador and is placed under investigation. The case forced distinctions between person/office/role, authority/jurisdiction, act/document, argument/norm and evidence/inference before scaling to the rest of the corpus.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end accordion item -->
+                            <!-- accordion item -->
+                            <div class="panel panel-default no-border no-margin-top">
+                                <div class="panel-heading padding-three">
+                                    <a data-toggle="collapse" data-parent="#accordion-methodology" href="#xd-phase3"><h4 class="panel-title">XD phases 3–5 — From stories to Competency Questions<span class="pull-right"><i class="fa fa-plus"></i></span></h4></a>
+                                </div>
+                                <div id="xd-phase3" class="panel-collapse collapse">
+                                    <div class="panel-body">
+                                        <p><strong>Tasks 4-5 — Transform story into CQs / Select a CQ.</strong> The historiographical needs were turned into 37 Competency Questions, serving as both a modelling and a testing contract: an ontological decision was justified if it made it possible to answer questions the research needed.</p>
+                                        <p>A subset of 12 core CQs (C01–C12) was first materialised on the Pineda case and became the minimum regression suite — see the "Competency Questions" section below for the full detail with SPARQL.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end accordion item -->
+                            <!-- accordion item -->
+                            <div class="panel panel-default no-border no-margin-top">
+                                <div class="panel-heading padding-three">
+                                    <a data-toggle="collapse" data-parent="#accordion-methodology" href="#xd-phase4"><h4 class="panel-title">XD phases 6–8 — Reuse, patterns and modular design<span class="pull-right"><i class="fa fa-plus"></i></span></h4></a>
+                                </div>
+                                <div id="xd-phase4" class="panel-collapse collapse">
+                                    <div class="panel-body">
+                                        <p><strong>Tasks 6-8 — Match CQ to GUCs / Select patterns / Reuse and integrate.</strong> Direct reuse of RiC-O (Records/RecordParts, Rule, CorporateBody, PositionHoldingRelation), alignment with CIDOC CRM (persons, events, places), and direct reuse of SKOS (controlled vocabularies), PROV-O (provenance) and OWL-Time (temporal context).</p>
+                                        <p>Project-specific design patterns: n-ary participation and contextual procedural role (no one is asserted to "be an appellant" in general — the role is limited to the act); time-bound office holding via <code>rico:PositionHoldingRelation</code>; jurisdiction as a legal entity separate from Place. Dual-nature cases (Auto = act + document type; Procurador = office + procedural role; Repartimiento = act + legal arrangement) were resolved without collapsing the distinction.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end accordion item -->
+                            <!-- accordion item -->
+                            <div class="panel panel-default no-border no-margin-top">
+                                <div class="panel-heading padding-three">
+                                    <a data-toggle="collapse" data-parent="#accordion-methodology" href="#xd-phase5"><h4 class="panel-title">XD phases 9–12 — Testing, integration, refactoring and releases<span class="pull-right"><i class="fa fa-plus"></i></span></h4></a>
+                                </div>
+                                <div id="xd-phase5" class="panel-collapse collapse">
+                                    <div class="panel-body">
+                                        <p><strong>Tasks 9-12 — Test and fix / Release module / Integrate / Release new version.</strong> SHACL was added as a complement to OWL: OWL expresses the semantics under the open-world assumption, while SHACL implements executable integrity and quality profiles — the equivalent of unit/regression testing for the data graph.</p>
+                                        <p>Version history: v0.1 (conceptual skeleton) → v0.2 (consolidation, 9 gaps identified) → v0.3 gap-resolved (37 CQs covered) → 0.3.x iterations (ContextualInferenceBasis, office normalisation, SHACL profiles). The first batch validation produced 336 violations; after refining CORE and curating QUALITY, 163 warnings remained, documented as accepted debt rather than blockers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end accordion item -->
+                        </div>
+                        <div class="row tight-block bg-gray padding-eight">
+                            <div class="col-md-12">
+                                <span class="text-uppercase alt-font black-text display-block margin-five no-margin-lr">Governance criterion</span>
+                                <p class="no-margin-bottom">Automatic proposals never replaced domain validation. When a relation could not be resolved unambiguously, the pipeline kept a warning or opened a review queue instead of turning a guess into a triple.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end methodology section -->
+        <!-- gold standard section -->
+        <section id="blog" class="wow fadeIn bg-gray">
+            <div class="container">
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">04</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Gold standard: why a single document</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 col-sm-12">
+                        <p class="text-medium">The corpus was not modelled by testing schemas on all 19 documents at once. <strong>A single one</strong> — cab-001-002 — was modelled by hand from end to end: metadata separation, legal-discursive segmentation, a taxonomy of entities and acts, TEI annotation, ontological distinctions (person/office/role, explicit/inferred, jurisdiction) and the final mapping to RDF. That manual modelling, once tested and validated, then became the basis given to an LLM to assist in modelling the rest of the corpus with the same criteria.</p>
+                        <p class="text-medium">That is why this document is not just one more case: <strong>each pipeline step in the next section includes, marked "Example — cab-001-002", the actual excerpt from this manual process</strong> — the same pattern that was later replicated, with AI assistance, across the other 18 documents.</p>
+                        <div class="table-responsive tight-block">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr><td><strong>Title</strong></td><td>Acta de Cabildo sobre castigo de Juan de Pineda y nombramiento de Pedro Vasquez <span class="medium-gray-text">(Council record on the punishment of Juan de Pineda and the appointment of Pedro Vasquez)</span></td></tr>
+                                    <tr><td><strong>Date</strong></td><td>1547 (2 September 1547)</td></tr>
+                                    <tr><td><strong>Reference code</strong></td><td><code>co-ahrb-cab-001-d002</code></td></tr>
+                                    <tr><td><strong>Local identifier</strong></td><td><code>cab-001-002</code></td></tr>
+                                    <tr><td><strong>Repository</strong></td><td>Archivo Histórico Regional de Boyacá</td></tr>
+                                    <tr><td><strong>Location</strong></td><td>Tunja, Colombia</td></tr>
+                                    <tr><td><strong>Material</strong></td><td>Original manuscript — no digital copy currently available</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <a class="highlight-button-black-border btn btn-small button margin-ten no-margin-lr inner-link" href="#treatments">See the examples in the pipeline</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end gold standard section -->
+        <!-- treatments section -->
+        <section id="treatments" class="wow fadeIn">
+            <div class="container">
+                <!-- section title -->
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">05</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Pipeline TEI → LeCO/RDF</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 tab-style-2">
+                        <ul class="nav nav-tabs section-tabs alt-font text-uppercase letter-spacing-1 no-border text-center margin-fifteen no-margin-lr no-margin-bottom xs-margin-thirty-five xs-no-margin-lr xs-no-margin-bottom" role="tablist">
+                            <li role="presentation" class="active xs-display-block xs-no-margin"><a href="#fuentes" aria-controls="fuentes" role="tab" data-toggle="tab" class="xs-display-block">01 Sources</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#tei-fuente" aria-controls="tei-fuente" role="tab" data-toggle="tab" class="xs-display-block">02 Source TEI</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#tei-curado" aria-controls="tei-curado" role="tab" data-toggle="tab" class="xs-display-block">03 Curated TEI</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#rdf" aria-controls="rdf" role="tab" data-toggle="tab" class="xs-display-block">04 RDF</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#shacl" aria-controls="shacl" role="tab" data-toggle="tab" class="xs-display-block">05 SHACL</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#razonamiento" aria-controls="razonamiento" role="tab" data-toggle="tab" class="xs-display-block">06 Reasoning</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#kg" aria-controls="kg" role="tab" data-toggle="tab" class="xs-display-block">07 KG</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#consulta" aria-controls="consulta" role="tab" data-toggle="tab" class="xs-display-block">08 Query</a></li>
+                        </ul>
+                        <div class="tab-content clearfix">
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade in active" id="fuentes">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Sources and catalogue</span>
+                                            <p>Each document is organised as a package of four artefacts: <code>metadata.json</code> (reference code, repository, date, access notes and archival description), <code>tei.xml</code>, <code>annotations.csv</code> and <code>relations.csv</code>. A fifth, cross-cutting element — the vocabulary/ontology — integrates and normalises relations across the whole corpus.</p>
+                                            <p>Methodological rule: verified catalogue fields are never mixed with legal inferences. If the catalogue says "date unknown", it is not filled in by guesswork.</p>
+                                            <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">Artefacts: data/documents/&lt;id&gt;/metadata.json + tei.xml</span>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>This is retrieved from Zasqua as archival metadata — not something the AI has to infer:</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <tbody>
+                                                            <tr><td>Unit type</td><td>Documentary unit</td></tr>
+                                                            <tr><td>Title</td><td>Acta de Cabildo sobre castigo de Juan de Pineda y nombramiento de Pedro Vasquez</td></tr>
+                                                            <tr><td>Date</td><td>1547 (2 September 1547)</td></tr>
+                                                            <tr><td>Reference code</td><td><code>co-ahrb-cab-001-d002</code></td></tr>
+                                                            <tr><td>Local identifier</td><td><code>cab-001-002</code></td></tr>
+                                                            <tr><td>Repository</td><td>Archivo Histórico Regional de Boyacá</td></tr>
+                                                            <tr><td>Location</td><td>Tunja, Colombia</td></tr>
+                                                            <tr><td>Extent</td><td>005–006</td></tr>
+                                                            <tr><td>Language</td><td>Spanish</td></tr>
+                                                            <tr><td>Material</td><td>Original manuscript</td></tr>
+                                                            <tr><td>Finding aid</td><td>Índices del Archivo Histórico Regional de Boyacá, Libros de Cabildos</td></tr>
+                                                            <tr><td>Persons/entities</td><td>Pedro Vázquez, Cabildo de Tunja, Juan de Pineda</td></tr>
+                                                            <tr><td>Places</td><td>Peru, Tunja</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p class="no-margin-bottom">Zasqua publishes its metadata using <strong>METS</strong> — a lead for a future mapping of that metadata to RiC-O.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">01</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="tei-fuente">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Source TEI</span>
+                                            <p>Inline markup identifies mentions and evidence — persons, institutions, places, offices, acts and terms — while entities, events and complex relations preferably live in standOff. This separation makes it possible to enrich the document semantically without altering the transcription.</p>
+                                            <p>The 20 original TEI files live in <code>data/documents/&lt;id&gt;/tei.xml</code> and are never overwritten: every later correction is applied in derived, regenerable layers, never to the source.</p>
+                                            <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">Layer 2 of the three-layer architecture: cataloguing / text-evidence / interpretation</span>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>The text is not tokenised word by word. First comes a <strong>legal-discursive segmentation</strong>: the document has five units (<code>s001</code>–<code>s005</code> in the TEI), each with its own legal content.</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead><tr><th>Seg.</th><th>Text</th><th>Elements</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>S1</td><td>"El día 2 de septiembre 1547, se reunierón los señores Justicia y Regimiento, con el fin de tratar los asuntos del Real Servicio."</td><td>date (2 Sept 1547); council body (Justicia y Regimiento = Cabildo de Tunja); session; purpose; political-legal concept <em>Real Servicio</em></td></tr>
+                                                            <tr><td>S2</td><td>"En la reunión informó el Alcalde Ordinario, para viajar a las provincias de Perú."</td><td>office (Alcalde Ordinario, holder not yet named); act of reporting; intended travel; place (Peru)</td></tr>
+                                                            <tr><td>S3</td><td>"Los señores capitulares, acordaron ponerlo preso y encargar en su remplazo a don Pedro Vasquez."</td><td>collective actor (capitulares); decision (<em>acordaron</em>); sanction: imprisonment (<em>ponerlo preso</em>); replacement/appointment; person (Pedro Vasquez)</td></tr>
+                                                            <tr><td>S4</td><td>"El Alcalde Juan de Pineda compareció ante la Real Audencia para apelar la sanción, argumento que se encontraba gestionado lo de su nombramiento como Procurador."</td><td>person (Juan de Pineda) + office (Alcalde); appearance; review authority (Real Audiencia); appeal against the S3 sanction; argument: pending appointment as Procurador</td></tr>
+                                                            <tr><td>S5</td><td>"Se ordenó investigar las acciones y comportamiento del señor Pineda, para fallar por su incumplimiento con el deber de Alcalde Ordinario."</td><td>order (issuing authority not stated); investigation of Pineda's conduct; purpose: ruling; normative ground: breach of the duty of Alcalde Ordinario</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p class="text-small medium-gray-text">Text quoted as it appears in the Zasqua transcription (original spelling kept: <em>reunierón</em>, <em>remplazo</em>, <em>Audencia</em>, <em>argumento</em> for <em>argumentó</em>, "he argued"). The closing mark <em>[Acta]</em> gives the document type and is not a legal segment.</p>
+                                                <p class="no-margin-bottom">This already shows that <strong>the document is not a single legal action but a sequence of acts</strong>.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">02</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="tei-curado">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Curated TEI-LeCO</span>
+                                            <p><code>enrich_tei.py</code> combines TEI + annotations.csv + relations.csv + metadata.json and generates a derived layer with formalised standOff: reusable entities, events and relations. Successive curation rounds — QUALITY triage, participant audit, legal relation audit — are applied to that layer, never by editing RDF by hand.</p>
+                                            <p>The result is <code>build/tei_legal_curated/&lt;id&gt;.xml</code>: the final, current TEI-LeCO layer of the pipeline.</p>
+                                            <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">data/documents/tei.xml → enrich_tei.py → build/tei_enriched/ → curation → build/tei_legal_curated/</span>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>Before annotating, the taxonomy is tested on the text itself — not every relevant expression is a named entity: "apelar" (to appeal), "investigar" (to investigate) or "poner preso" (to imprison) are <strong>legal acts</strong>, not persons or institutions.</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead><tr><th>Expression</th><th>Category</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>Justicia y Regimiento</td><td>institution/body</td></tr>
+                                                            <tr><td>Alcalde Ordinario</td><td>office/role</td></tr>
+                                                            <tr><td>señores capitulares</td><td>collective actor/institutional role</td></tr>
+                                                            <tr><td>Pedro Vasquez / Juan de Pineda</td><td>person</td></tr>
+                                                            <tr><td>Real Audiencia</td><td>institution/jurisdiction</td></tr>
+                                                            <tr><td>Procurador</td><td>office/role</td></tr>
+                                                            <tr><td>Perú / Tunja</td><td>place/territory</td></tr>
+                                                            <tr><td>ponerlo preso</td><td>sanctioning act</td></tr>
+                                                            <tr><td>encargar en su reemplazo</td><td>act of substitution/appointment</td></tr>
+                                                            <tr><td>compareció / apelar / investigar</td><td>procedural act</td></tr>
+                                                            <tr><td>deber de Alcalde Ordinario</td><td>obligation/normative duty</td></tr>
+                                                            <tr><td>Real Servicio</td><td>political-legal concept</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p>Annotation convention — the criterion first, not yet the final TEI tag:</p>
+                                                <pre>&lt;p&gt;
+  El día &lt;date when="1547-09-02"&gt;2 de septiembre 1547&lt;/date&gt;,
+  se reunieron los &lt;rs type="institutional_body" ref="#justicia_regimiento"&gt;
+    señores Justicia y Regimiento&lt;/rs&gt;,
+  con el fin de tratar los asuntos del &lt;term type="political_concept"&gt;Real Servicio&lt;/term&gt;.
+&lt;/p&gt;
+
+&lt;p&gt;
+  Los &lt;rs type="institutional_role" ref="#capitulares"&gt;señores capitulares&lt;/rs&gt;
+  acordaron &lt;rs type="legal_act" subtype="sanction"&gt;ponerlo preso&lt;/rs&gt;
+  y &lt;rs type="legal_act" subtype="replacement"&gt;encargar en su reemplazo&lt;/rs&gt;
+  a &lt;persName ref="#pedro_vasquez"&gt;don Pedro Vasquez&lt;/persName&gt;.
+&lt;/p&gt;</pre>
+                                                <p><strong>Especially interesting: "Alcalde Ordinario".</strong> It is not <code>Alcalde Ordinario = person</code>. There are two things: Juan de Pineda → person; Alcalde Ordinario → office/role; and a relation between them — <code>Juan de Pineda → holds/serves as → Alcalde Ordinario</code>. This makes it possible to model that a person holds an office <em>at a given time</em>: <code>Juan de Pineda → Alcalde Ordinario → 1547</code>.</p>
+                                                <p class="no-margin-bottom">This very document was used to test these tags — they were not assumed to be final from the start.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">03</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="rdf">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Per-document RDF</span>
+                                            <p><code>tei_to_rdf.py</code> detects two modes automatically: <strong>legacy-inline</strong> extracts only safe relations from early TEI without standOff; <strong>mapping-profile</strong> uses the standOff and the formal mapping (<code>mapping/tei_to_leco.yaml</code>) to generate LeCO instances with full provenance.</p>
+                                            <p>RDF identity is not based on labels such as "Juan de Pineda" — which may change through spelling normalisation — but on document code + xml:id: <code>https://w3id.org/leco/data/{reference_code}/{xml_id}</code>.</p>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>The text says that Pineda "compareció ante la Real Audiencia para apelar la sanción" (appeared before the Real Audiencia to appeal the sanction) — it never literally says "party" or "appellant". That he is acting as an appellant is a <strong>historical interpretation</strong>, not a literal extraction, and it is marked differently:</p>
+                                                <pre>Juan de Pineda
+  → textual role: Alcalde Ordinario                 (explicit, MayorOfficeType)
+  → inferred procedural role: AppellantRole         (inferred)
+      basis: InferredFromText
+      confidence: 0.75
+      evidence: cab-001-002_s004</pre>
+                                                <p>That distinction — <code>annotationBasis</code> + <code>confidenceScore</code> + <code>attestedIn</code> — is exactly what makes it possible to use AI without confusing extraction with interpretation.</p>
+                                                <p>The same criterion applies to the relation between institutions: the Cabildo and the Real Audiencia are not two unrelated institutions — there is a <strong>jurisdictional relation</strong> (a Cabildo decision is appealed before the Real Audiencia). This is the <strong>actual RDF generated</strong> for this document (<code>build/rdf_legal_curated/cab-001-002.ttl</code>, 723 triples), not a conceptual mock-up:</p>
+                                                <pre>data:person_..._s004_a002                        # Juan de Pineda
+    a leco:Person, foaf:Person ;
+    rdfs:label "Juan de Pineda" ;
+    leco:holdsOffice data:migrated_..._s004_r001-office .
+
+data:migrated_..._s004_r001-office
+    a leco:Office ;
+    leco:hasOfficeType leco:MayorOfficeType ;
+    leco:officeExistsIn data:catalog_org_002 .       # Cabildo de Tunja
+
+data:event_..._s004_a005                          # "apelar"
+    a leco:Appeal ;
+    leco:appealsAgainst data:event_..._s003_a001 ;   # "acordaron" (sanction)
+    leco:beforeAuthority data:org_..._s004_a004 ;    # Real Audencia
+    leco:withinJurisdiction data:jurisdiction_audiencia_01 ;
+    leco:hasParticipation data:migrated_..._s004_r002 .
+
+data:migrated_..._s004_r002
+    a leco:Participation ;
+    leco:participationActor data:person_..._s004_a002 ;
+    leco:participationRole leco:AppellantRole ;
+    leco:participationInAct data:event_..._s004_a005 .
+
+data:event_..._s003_a001                          # "acordaron"
+    a leco:LegalDecision ;
+    leco:decidedBy data:catalog_org_002 ;            # Cabildo de Tunja
+    leco:withinJurisdiction data:jurisdiction_cabildo .
+
+data:catalog_org_002
+    a leco:CorporateBody ;
+    rdfs:label "Cabildo de Tunja" ;
+    leco:exercisesJurisdiction data:jurisdiction_cabildo .</pre>
+                                                <p class="no-margin-bottom"><strong>An honest, unvarnished fact:</strong> the event of Pineda's "appointment" as Procurador (<code>event_..._s004_a006</code>) does have <code>hasParticipant</code>, but it does <strong>not</strong> have <code>appointsPerson</code> or <code>appointsToOffice</code> resolved — the text does not make it unambiguous, and the pipeline does not invent it. It is exactly one of the 163 documented QUALITY warnings; the actual report for this same document is in the "05 SHACL" tab.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">04</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="shacl">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>SHACL</span>
+                                            <p>Three executable profiles, detailed in the "SHACL profiles" section below: <strong>CORE</strong> validates real structural integrity and must always pass; <strong>QUALITY</strong> reports historically legitimate incompleteness as a warning (not an error); <strong>STRICT</strong> requires strong completeness and is reserved for gold standards and curated fixtures.</p>
+                                            <p>SHACL was added as a complement to OWL: OWL expresses the semantics under the open-world assumption, while SHACL implements executable integrity and quality profiles — the equivalent of unit/regression testing for the data graph.</p>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>Actual report (<code>build/shacl_reports_core_legal/cab-001-002.ttl</code>):</p>
+                                                <pre>[] a sh:ValidationReport ;
+    sh:conforms true .</pre>
+                                                <p><strong>CORE conformant, zero results</strong> — not a single structural violation in this document's 723 triples.</p>
+                                                <p>The QUALITY profile, on the other hand, does report real warnings (<code>build/shacl_reports_quality_legal/cab-001-002.ttl</code>) — exactly the same gaps already shown, unvarnished, in the "04 RDF" tab:</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead><tr><th>resultPath</th><th>Cases</th><th>Message</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td><code>leco:withinJurisdiction</code></td><td>6</td><td>No jurisdiction has been identified for this act.</td></tr>
+                                                            <tr><td><code>leco:appointsPerson</code></td><td>1</td><td>The appointed person has not been identified (appointment as Procurador, s004_a006).</td></tr>
+                                                            <tr><td><code>leco:appointsToOffice</code></td><td>1</td><td>The office of the appointment has not been identified.</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p class="no-margin-bottom">8 warnings, severity <code>sh:Warning</code>, <strong>conforms is still true</strong>: the gold standard is CORE-valid while also documenting its own incompleteness — it does not need to be "perfect" to be useful.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">05</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="razonamiento">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Reasoning</span>
+                                            <p>OWL-RL materialises inferences over corpus + ontology: 12,344 → 23,945 triples. A conservative rule derives <code>withinJurisdiction</code> only when the act has a known authority that exercises exactly one compatible jurisdiction; when there are several candidate authorities or jurisdictions, nothing is inferred.</p>
+                                            <p>Every inference is marked with <code>ContextualInferenceBasis</code> and <code>ProposedAnnotation</code>, so it is never presented as explicit textual evidence — what the text says is never confused with what the graph deduced.</p>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>This document alone triggers <strong>11 actual inferences</strong> (taken directly from the RDF, each with its own <code>dcterms:identifier</code>, <code>confidenceScore</code> and <code>validationNote</code>): 2 via D001, 7 via D002, 2 via D004. Some of them:</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead><tr><th>Rule</th><th>Derived triple</th><th>Conf.</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>D001</td><td>event_..._s003_a001 (acordaron) <code>withinJurisdiction</code> jurisdiction_cabildo</td><td>0.75</td></tr>
+                                                            <tr><td>D001</td><td>event_..._s004_a005 (apelar) <code>withinJurisdiction</code> jurisdiction_audiencia_01</td><td>0.75</td></tr>
+                                                            <tr><td>D002</td><td>event_..._s004_a005 (apelar) <code>hasParticipant</code> Real Audencia</td><td>0.95</td></tr>
+                                                            <tr><td>D004</td><td>use of "Real Servicio" <code>conceptUseJurisdiction</code> jurisdiction_cabildo</td><td>0.90</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p class="no-margin-bottom">D001 reasons: "acordaron" was decided by the Cabildo de Tunja, and the Cabildo exercises territorial jurisdiction over Tunja → the act takes place within that jurisdiction. It is exactly the reasoning a historian would do by hand — except that here it is traceable, has an explicit confidence and is never presented as if the text said it literally.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">06</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="kg">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Knowledge graph</span>
+                                            <p><code>build_corpus_graph.py</code> produces two complementary artefacts: a union graph for simple queries (<code>corpus_graph.ttl</code>) and an RDF Dataset with one named graph per document to preserve provenance (<code>corpus_dataset.trig</code>). A manifest (<code>corpus_manifest.json</code>) records SHA-256 hashes, triples, deduplication and overlaps for exact reproducibility.</p>
+                                            <p><code>Cross-document local subjects = 0</code> confirms there were no accidental URI collisions between documents — but it does not mean that historically identical entities are already reconciled. "Cabildo de Tunja" may still exist as separate resources across documents; cross-document reconciliation is a future phase.</p>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>Chaining the relations from S1–S5, cab-001-002 practically builds a small knowledge graph on its own:</p>
+                                                <div class="flow">Juan de Pineda
+    ↓ holds
+Alcalde Ordinario
+    ↓
+reports intention to travel
+    ↓
+Cabildo
+    ↓ issues
+sanction
+    ↓
+Juan de Pineda
+    ↓ appeals to
+Real Audiencia
+    ↓ orders
+investigation
+
+Pedro Vázquez
+    ↑
+appointed as replacement
+    ↑
+Cabildo</div>
+                                                <p>This is the concrete pattern — not just the abstract rule "model jurisdiction and participation" — that was used as the reference when scaling to the rest of the corpus with LLM assistance.</p>
+                                                <p>Its actual footprint within the combined knowledge graph, taken directly from <code>corpus_manifest.json</code>:</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <tbody>
+                                                            <tr><td>Named graph</td><td><code>https://w3id.org/leco/graph/cab-001-002</code></td></tr>
+                                                            <tr><td>Triples contributed</td><td>723 (of 11,012 in the base graph)</td></tr>
+                                                            <tr><td>Source SHA-256</td><td><code>cd75c4c3…40a035a1</code></td></tr>
+                                                            <tr><td>Local subjects shared with other documents</td><td>0 (no URI collision)</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p class="no-margin-bottom">That named graph is precisely what makes it possible to say "this assertion comes from cab-001-002" even after merging the 19 documents into a single query graph.</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">07</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                            <!-- tab item -->
+                            <div role="tabpanel" class="tab-pane fade" id="consulta">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>Query</span>
+                                            <p>LeCO Explorer (Streamlit) offers guided querying without writing SPARQL, a SPARQL editor with saved queries, URI exploration with search by name, and a QUALITY debt tab. The SPARQL generated by the guided query is always visible: a researcher can use forms without knowing the syntax, but the formal query is never hidden.</p>
+                                            <p>The Asserted/Reasoned selector makes it possible to compare which results are materialised directly and which only appear after the OWL-RL closure.</p>
+                                            <div class="example-box">
+                                                <span class="example-label">Example — cab-001-002</span>
+                                                <p>Query C01 (persons in acts), filtered to this document:</p>
+                                                <pre>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt;
+
+SELECT DISTINCT ?person ?label ?act WHERE {
+  FILTER(STRSTARTS(STR(?act), "https://w3id.org/leco/data/co-ahrb-cab-001-d002/"))
+  { ?act a leco:JurisdictionalAct ; leco:hasParticipant ?person . }
+  UNION
+  { ?participation a leco:Participation ;
+                   leco:participationActor ?person ;
+                   leco:participationInAct ?act . }
+  ?person a rico:Person .
+  OPTIONAL { ?person rdfs:label ?label }
+}
+ORDER BY ?person ?act</pre>
+                                                <p>On the <strong>Asserted</strong> graph (no reasoning): <strong>0 rows</strong> — no act directly asserts <code>a leco:JurisdictionalAct</code>, only its subclasses (Appeal, LegalDecision…). On the <strong>Reasoned</strong> graph: <strong>8 actual rows</strong>, including:</p>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead><tr><th>Person</th><th>Act</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>Pedro Vasquez</td><td>event_..._s003_a002</td></tr>
+                                                            <tr><td>Juan de Pineda</td><td>event_..._s003_a002</td></tr>
+                                                            <tr><td>Juan de Pineda</td><td>event_..._s004_a003 (compareció)</td></tr>
+                                                            <tr><td>Juan de Pineda</td><td>event_..._s004_a005 (apelar)</td></tr>
+                                                            <tr><td>Juan de Pineda</td><td>event_..._s004_a006 (appointment)</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <p class="no-margin-bottom">This is exactly the case that prompted adding the Asserted/Reasoned notice to LeCO Explorer: without it, someone could wrongly conclude that this document "has no acts with participants".</p>
+                                            </div>
+                                            <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">08</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end tab item -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end treatments section -->
+        <!-- cqs section -->
+        <section id="cqs" class="wow fadeIn bg-gray">
+            <div class="container">
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">06</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Competency Questions</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 col-sm-12">
+                        <p class="text-medium">CQs are both a modelling and a testing contract. LeCO documents 37 in total; the 12 core ones (C01–C12) were first materialised on the cab-001-002 gold standard and became <code>tests/test_core_cqs.py</code>, the minimum regression suite. Each one below includes the actual SPARQL query used as a test (<code>queries/core/</code>).</p>
+                    </div>
+                    <div class="col-md-12 col-sm-12 tab-style-2">
+                        <ul class="nav nav-tabs section-tabs alt-font text-uppercase letter-spacing-1 no-border text-center margin-fifteen no-margin-lr no-margin-bottom" role="tablist">
+                            <li role="presentation" class="active xs-display-block xs-no-margin"><a href="#cq-c01" aria-controls="cq-c01" role="tab" data-toggle="tab" class="xs-display-block">C01</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c02" aria-controls="cq-c02" role="tab" data-toggle="tab" class="xs-display-block">C02</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c03" aria-controls="cq-c03" role="tab" data-toggle="tab" class="xs-display-block">C03</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c04" aria-controls="cq-c04" role="tab" data-toggle="tab" class="xs-display-block">C04</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c05" aria-controls="cq-c05" role="tab" data-toggle="tab" class="xs-display-block">C05</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c06" aria-controls="cq-c06" role="tab" data-toggle="tab" class="xs-display-block">C06</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c07" aria-controls="cq-c07" role="tab" data-toggle="tab" class="xs-display-block">C07</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c08" aria-controls="cq-c08" role="tab" data-toggle="tab" class="xs-display-block">C08</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c09" aria-controls="cq-c09" role="tab" data-toggle="tab" class="xs-display-block">C09</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c10" aria-controls="cq-c10" role="tab" data-toggle="tab" class="xs-display-block">C10</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c11" aria-controls="cq-c11" role="tab" data-toggle="tab" class="xs-display-block">C11</a></li>
+                            <li role="presentation" class="xs-display-block xs-no-margin"><a href="#cq-c12" aria-controls="cq-c12" role="tab" data-toggle="tab" class="xs-display-block">C12</a></li>
+                        </ul>
+                        <div class="tab-content clearfix">
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade in active" id="cq-c01">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C01 — Which persons participate in acts?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Pineda in the appeal and related proceedings.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt;
+
+SELECT DISTINCT ?person ?act WHERE {
+  {
+    ?act a leco:JurisdictionalAct ; leco:hasParticipant ?person .
+  } UNION {
+    ?participation a leco:Participation ;
+                   leco:participationActor ?person ;
+                   leco:participationInAct ?act .
+  }
+  ?person a rico:Person .
+}
+ORDER BY ?person ?act</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C01_people_in_acts.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c02">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C02 — Which office does a person hold, and when?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Pineda → office of alcalde → 1547.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt;
+
+SELECT DISTINCT ?person ?office ?officeType ?date WHERE {
+  ?holding a rico:PositionHoldingRelation ;
+           rico:relationHasSource ?person ;
+           rico:relationHasTarget ?office ;
+           rico:relationHasDate ?date .
+  ?office a leco:Office ; leco:hasOfficeType ?officeType .
+}
+ORDER BY ?person ?date</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C02_office_at_time.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c03">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C03 — Which procedural role does a person play in a proceeding?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Pineda → AppellantRole → appeal.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+
+SELECT DISTINCT ?person ?role ?act WHERE {
+  ?participation a leco:Participation ;
+                 leco:participationActor ?person ;
+                 leco:participationRole ?role ;
+                 leco:participationInAct ?act .
+}
+ORDER BY ?person ?act</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C03_procedural_role.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c04">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C04 — Which institutions take part in a proceeding?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Cabildo / Real Audiencia depending on the proceeding.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt;
+
+SELECT DISTINCT ?act ?institution ?relation WHERE {
+  ?institution a rico:CorporateBody .
+  {
+    ?act leco:beforeAuthority ?institution .
+    BIND(leco:beforeAuthority AS ?relation)
+  } UNION {
+    ?act leco:decidedBy ?institution .
+    BIND(leco:decidedBy AS ?relation)
+  } UNION {
+    ?act leco:hasParticipant ?institution .
+    BIND(leco:hasParticipant AS ?relation)
+  }
+}
+ORDER BY ?act ?institution</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C04_institutions_in_act.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c05">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C05 — Which jurisdiction applies to an act or authority?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Local and/or review jurisdiction depending on the act/authority.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+
+SELECT DISTINCT ?authority ?act ?jurisdiction ?place WHERE {
+  OPTIONAL { ?authority leco:exercisesJurisdiction ?jurisdiction . }
+  OPTIONAL { ?act leco:withinJurisdiction ?jurisdiction . }
+  OPTIONAL { ?jurisdiction leco:territorialScope ?place . }
+  FILTER(BOUND(?authority) || BOUND(?act))
+}
+ORDER BY ?jurisdiction ?authority ?act</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C05_jurisdiction.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c06">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C06 — Which legal decision is the object of an appeal?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Appeal → sanction/prior decision.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+
+SELECT DISTINCT ?appeal ?decision ?authority WHERE {
+  ?appeal a leco:Appeal ;
+          leco:appealsAgainst ?decision ;
+          leco:beforeAuthority ?authority .
+}
+ORDER BY ?appeal</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C06_appealed_decision.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c07">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C07 — Which norms or rules are invoked, cited, applied or interpreted?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Rule/duty when there is sufficient evidence.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+
+SELECT DISTINCT ?context ?rule ?mode WHERE {
+  {
+    ?context leco:invokesRule ?rule . BIND(&quot;invokes&quot; AS ?mode)
+  } UNION {
+    ?context leco:citesRule ?rule . BIND(&quot;cites&quot; AS ?mode)
+  } UNION {
+    ?context leco:appliesRule ?rule . BIND(&quot;applies&quot; AS ?mode)
+  } UNION {
+    ?context leco:interpretsRule ?rule . BIND(&quot;interprets&quot; AS ?mode)
+  } UNION {
+    ?context leco:argumentInvokesRule ?rule . BIND(&quot;argument&quot; AS ?mode)
+  }
+}
+ORDER BY ?context ?rule</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C07_normative_rules_invoked.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c08">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C08 — Which historical-legal concepts appear in a document?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Real Servicio.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt;
+
+SELECT DISTINCT ?document ?concept ?use WHERE {
+  ?use a leco:HistoricalConceptUse ;
+       leco:conceptUsed ?concept ;
+       leco:attestedIn ?segment .
+  ?segment rico:isDirectConstituentOf+ ?document .
+}
+ORDER BY ?document ?concept</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C08_historical_concepts_in_document.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c09">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C09 — Which text segment documents each act?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): S3 sanction; S4 appeal; etc.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX rico: &lt;https://www.ica.org/standards/RiC/ontology#&gt;
+
+SELECT DISTINCT ?document ?segment ?act WHERE {
+  ?segment a leco:LegalDocumentPart ;
+           rico:isDirectConstituentOf ?document ;
+           leco:documentsAct ?act .
+}
+ORDER BY ?document ?segment</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C09_act_documented_by_segment.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c10">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C10 — What evidence supports a semantic annotation?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Segment + basis + provenance.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+PREFIX prov: &lt;http://www.w3.org/ns/prov#&gt;
+
+SELECT DISTINCT ?annotation ?target ?body ?basis ?evidence ?activity WHERE {
+  ?annotation a leco:SemanticAnnotation ;
+              leco:annotationTarget ?target ;
+              leco:annotationBody ?body ;
+              leco:annotationBasis ?basis ;
+              leco:attestedIn ?evidence ;
+              prov:wasGeneratedBy ?activity .
+}
+ORDER BY ?annotation</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C10_annotation_evidence.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c11">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C11 — How does a decision move between authorities (jurisdictional review)?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Cabildo → appeal → Real Audiencia.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+
+SELECT DISTINCT ?decision ?originalAuthority ?appeal ?reviewAuthority WHERE {
+  ?decision a leco:LegalDecision ;
+            leco:decidedBy ?originalAuthority .
+  ?appeal a leco:Appeal ;
+          leco:appealsAgainst ?decision ;
+          leco:beforeAuthority ?reviewAuthority .
+}
+ORDER BY ?decision ?appeal</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C11_jurisdictional_review.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                            <!-- cq item -->
+                            <div role="tabpanel" class="tab-pane fade" id="cq-c12">
+                                <div class="col-md-12 col-sm-12 treatments-box position-relative">
+                                    <div class="col-md-10 col-md-offset-1 col-sm-12 treatments-box-text bg-gray">
+                                        <div class="treatments-box-text-sub padding-twenty text-left">
+                                            <span class="alt-font text-uppercase text-large letter-spacing-1 margin-twelve no-margin-top no-margin-lr display-block dark-gray-text"><span class="title-separator-line bg-fast-pink"></span>C12 — Which legal argument invokes a norm?</span>
+                                            <p class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font">Expected gold standard (cab-001-002): Argument based on breach of duty / rule.</p>
+                                            <pre class="sparql"><code>PREFIX leco: &lt;https://w3id.org/leco/ontology#&gt;
+
+SELECT DISTINCT ?decision ?argument ?rule WHERE {
+  ?decision leco:hasLegalArgument ?argument .
+  ?argument a leco:LegalArgument ;
+            leco:argumentInvokesRule ?rule .
+}
+ORDER BY ?decision ?argument</code></pre>
+                                            <span class="text-small medium-gray-text alt-font">Source: queries/core/C12_argument_uses_rule.rq</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end cq item -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end cqs section -->
+        <!-- ontology section -->
+        <section id="ontology" class="wow fadeIn">
+            <div class="container">
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">07</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">LeCO classes and properties</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 col-sm-12">
+                        <p class="text-medium">The v0.3 gap-resolved snapshot documents 88 OWL classes, 61 object properties and 6 datatype properties. The diagram lays out the 16 core classes around <code>JurisdictionalAct</code> — the central class of the model — plus <code>Agent</code> and <code>Place</code>, reused from CIDOC CRM; the expandable table below details their definitions and relations.</p>
+                        <div class="tight-block">
+<svg viewBox="0 0 1300 1060" class="ontology-diagram" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Expanded diagram of LeCO core classes and properties">
+<defs><marker id="arrow2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker></defs>
+<line x1="650.0" y1="540.0" x2="650.0" y2="305.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="816.2" y2="373.8" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="885.0" y2="540.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="816.2" y2="706.2" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="650.0" y2="775.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="483.8" y2="706.2" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="415.0" y2="540.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="483.8" y2="373.8" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="305.0" x2="650.0" y2="50.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="816.2" y1="706.2" x2="1074.4" y2="785.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="816.2" y1="706.2" x2="944.9" y2="931.3" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="816.2" y1="706.2" x2="841.5" y2="991.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="775.0" x2="650.0" y2="1030.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="415.0" y1="540.0" x2="160.0" y2="540.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="816.2" y1="373.8" x2="996.5" y2="193.5" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="885.0" y1="540.0" x2="1140.0" y2="540.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="1074.4" y1="785.0" x2="1204.3" y2="860.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)"/>
+<line x1="650.0" y1="540.0" x2="150.0" y2="960.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)" stroke-dasharray="6,4"/>
+<line x1="415.0" y1="540.0" x2="150.0" y2="960.0" stroke="#aaaaaa" stroke-width="1.3" marker-end="url(#arrow2)" stroke-dasharray="6,4"/>
+<rect x="589.0" y="408.8" width="122.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="650.0" y="420.8" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">withinJurisdiction</text>
+<rect x="687.4" y="444.6" width="98.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="736.4" y="456.6" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">hasParticipant</text>
+<rect x="729.2" y="531.0" width="86.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="772.2" y="543.0" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">documentsAct</text>
+<rect x="684.4" y="617.4" width="104.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="736.4" y="629.4" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">beforeAuthority</text>
+<rect x="595.0" y="653.2" width="110.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="650.0" y="665.2" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">hasLegalArgument</text>
+<rect x="496.6" y="617.4" width="134.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="563.6" y="629.4" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">resultsInArrangement</text>
+<rect x="487.8" y="531.0" width="80.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="527.8" y="543.0" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">conceptUsed</text>
+<rect x="526.6" y="444.6" width="74.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="563.6" y="456.6" text-anchor="middle" font-size="10" fill="#555555" font-family="Arial, sans-serif">attestedIn</text>
+<rect x="555.0" y="508.0" width="190.0" height="64" rx="4" fill="#c8860a"/>
+<text x="650.0" y="545.2" text-anchor="middle" font-size="15" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">JurisdictionalAct</text>
+<rect x="571.0" y="281.0" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="650.0" y="309.4" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">Jurisdiction</text>
+<rect x="737.2" y="349.8" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="816.2" y="378.2" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">Participation</text>
+<rect x="806.0" y="516.0" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="885.0" y="544.4" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">LegalDecision</text>
+<rect x="737.2" y="682.2" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="816.2" y="710.5" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">Agent</text>
+<rect x="571.0" y="751.0" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="650.0" y="779.4" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">LegalArgument</text>
+<rect x="404.8" y="682.2" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="483.8" y="710.5" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">LegalArrangement</text>
+<rect x="324.5" y="516.0" width="181.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="415.0" y="544.4" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">HistoricalConceptUse</text>
+<rect x="404.8" y="349.8" width="158.0" height="48" rx="4" fill="#2b2b2b"/>
+<text x="483.8" y="378.2" text-anchor="middle" font-size="12.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">LegalDocumentPart</text>
+<rect x="575.0" y="29.0" width="150.0" height="42" rx="4" fill="#767676"/>
+<text x="650.0" y="53.9" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">Place</text>
+<rect x="999.4" y="764.0" width="150.0" height="42" rx="4" fill="#767676"/>
+<text x="1074.4" y="788.9" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">Office</text>
+<rect x="836.4" y="910.3" width="217.0" height="42" rx="4" fill="#767676"/>
+<text x="944.9" y="935.2" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">HistoricalCategoryAssignment</text>
+<rect x="753.4" y="970.0" width="176.0" height="42" rx="4" fill="#767676"/>
+<text x="841.5" y="994.9" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">RepresentationRelation</text>
+<rect x="575.0" y="1009.0" width="150.0" height="42" rx="4" fill="#767676"/>
+<text x="650.0" y="1033.8" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">NormativeRule</text>
+<rect x="72.0" y="519.0" width="176.0" height="42" rx="4" fill="#767676"/>
+<text x="160.0" y="543.9" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">HistoricalLegalConcept</text>
+<rect x="921.5" y="172.5" width="150.0" height="42" rx="4" fill="#767676"/>
+<text x="996.5" y="197.4" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">ProceduralRole</text>
+<rect x="1065.0" y="519.0" width="150.0" height="42" rx="4" fill="#767676"/>
+<text x="1140.0" y="543.9" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">Appeal</text>
+<rect x="1139.3" y="841.0" width="130.0" height="38" rx="4" fill="#a8a8a8"/>
+<text x="1204.3" y="863.7" text-anchor="middle" font-size="10.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">OfficeType</text>
+<rect x="50.0" y="934.0" width="200.0" height="52" rx="4" fill="#4a4a4a" stroke="#c8860a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="150.0" y="964.0" text-anchor="middle" font-size="11.5" fill="#ffffff" font-family="Arial, sans-serif" font-weight="600">SemanticAnnotation</text>
+</svg>
+                        </div>
+                        <p class="text-medium margin-eight no-margin-lr">The centre (ochre) is <code>JurisdictionalAct</code>, the class that anchors every jurisdictional proceeding. The eight dark boxes around it are the classes it relates to directly; each arrow carries the property name and points in the actual direction of the predicate. The next ring (grey) holds secondary classes attached to their nearest primary class — <code>Office</code> to <code>Agent</code>, <code>NormativeRule</code> to <code>LegalArgument</code>, <code>Appeal</code> to <code>LegalDecision</code> — and <code>OfficeType</code>, one ring further out, hangs in turn from <code>Office</code>. <code>SemanticAnnotation</code>, set apart in the lower corner, does not fit in any ring: it is the provenance layer that can annotate any assertion in the graph, which is why it is connected with dashed lines instead of a property arrow.</p>
+                        <div class="panel-group accordion-style2 tight-block" id="accordion-ontology">
+                            <div class="panel panel-default no-border">
+                                <div class="panel-heading padding-three active-accordion">
+                                    <a data-toggle="collapse" data-parent="#accordion-ontology" href="#onto-classes"><h4 class="panel-title">Core classes (16)<span class="pull-right"><i class="fa fa-minus"></i></span></h4></a>
+                                </div>
+                                <div id="onto-classes" class="panel-collapse collapse in">
+                                    <div class="panel-body no-padding-top">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered ontology-table">
+                                                <thead>
+                                                    <tr><th>Class</th><th>Definition</th><th>subClassOf</th></tr>
+                                                </thead>
+                                                <tbody>
+                                    <tr>
+                                        <td><code>leco:JurisdictionalAct</code><br><span class="text-small medium-gray-text">Jurisdictional act</span></td>
+                                        <td>The model's central jurisdictional activity — every proceeding is anchored here.</td>
+                                        <td class="text-small">E7_Activity</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:Jurisdiction</code><br><span class="text-small medium-gray-text">Jurisdiction</span></td>
+                                        <td>Deliberately kept separate from Place: territorial, personal and/or subject-matter.</td>
+                                        <td class="text-small">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:Participation</code><br><span class="text-small medium-gray-text">Procedural or jurisdictional participation</span></td>
+                                        <td>N-ary pattern: contextualises actor + role + act without asserting the role in general.</td>
+                                        <td class="text-small">Association</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:LegalDecision</code><br><span class="text-small medium-gray-text">Legal decision</span></td>
+                                        <td>Subclass of JurisdictionalAct.</td>
+                                        <td class="text-small">JurisdictionalAct</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:Appeal</code><br><span class="text-small medium-gray-text">Appeal</span></td>
+                                        <td>Subclass of ProceduralAct; links to the appealed decision.</td>
+                                        <td class="text-small">ProceduralAct</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:Office</code><br><span class="text-small medium-gray-text">Office or post</span></td>
+                                        <td>Institutional position, independent of who holds it.</td>
+                                        <td class="text-small">Position</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:OfficeType</code><br><span class="text-small medium-gray-text">Office type</span></td>
+                                        <td>Controlled SKOS vocabulary of normalised office types.</td>
+                                        <td class="text-small">Type</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:LegalArgument</code><br><span class="text-small medium-gray-text">Legal argument</span></td>
+                                        <td>Links to NormativeRule via argumentInvokesRule.</td>
+                                        <td class="text-small">E28_Conceptual_Object</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:NormativeRule</code><br><span class="text-small medium-gray-text">Normative rule</span></td>
+                                        <td>A rule of the colonial normative order, written or unwritten.</td>
+                                        <td class="text-small">Rule</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:LegalDocument</code><br><span class="text-small medium-gray-text">Legal document</span></td>
+                                        <td>A document with a legal, normative, administrative or procedural function.</td>
+                                        <td class="text-small">E31_Document</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:HistoricalLegalConcept</code><br><span class="text-small medium-gray-text">Historical legal concept</span></td>
+                                        <td>The concept itself — not to be confused with its textual use.</td>
+                                        <td class="text-small">Concept</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:HistoricalConceptUse</code><br><span class="text-small medium-gray-text">Historical concept use</span></td>
+                                        <td>Contextualised occurrence of a concept: lexical form, document, time, jurisdiction.</td>
+                                        <td class="text-small">Entity</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:HistoricalCategoryAssignment</code><br><span class="text-small medium-gray-text">Historical category assignment</span></td>
+                                        <td>Assignment of a historical category to an actor, with evidence and attribution preserved.</td>
+                                        <td class="text-small">E13_Attribute_Assignment</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:RepresentationRelation</code><br><span class="text-small medium-gray-text">Representation relation</span></td>
+                                        <td>Principal/representative resulting from a GrantOfPower.</td>
+                                        <td class="text-small">LegalRelation</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:LegalArrangement</code><br><span class="text-small medium-gray-text">Legal arrangement or institution</span></td>
+                                        <td>Legal configuration resulting from an act (repartimiento, encomienda), not reducible to the event.</td>
+                                        <td class="text-small">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:SemanticAnnotation</code><br><span class="text-small medium-gray-text">Semantic annotation</span></td>
+                                        <td>Provenance node: target, body, basis, validation and evidence for each assertion.</td>
+                                        <td class="text-small">Entity</td>
+                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default no-border no-margin-top">
+                                <div class="panel-heading padding-three">
+                                    <a data-toggle="collapse" data-parent="#accordion-ontology" href="#onto-props"><h4 class="panel-title">Core object properties (23)<span class="pull-right"><i class="fa fa-plus"></i></span></h4></a>
+                                </div>
+                                <div id="onto-props" class="panel-collapse collapse">
+                                    <div class="panel-body no-padding-top">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered ontology-table">
+                                                <thead>
+                                                    <tr><th>Property</th><th>Definition</th><th>Domain → Range</th></tr>
+                                                </thead>
+                                                <tbody>
+                                    <tr>
+                                        <td><code>leco:hasParticipant</code></td>
+                                        <td>Broad shortcut; Participation is recommended for contextualised roles.</td>
+                                        <td class="text-small">JurisdictionalAct → Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:participationActor</code></td>
+                                        <td>Actor of a Participation.</td>
+                                        <td class="text-small">Participation → Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:participationRole</code></td>
+                                        <td>Contextual procedural role of a Participation.</td>
+                                        <td class="text-small">Participation → ProceduralRole</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:participationInAct</code></td>
+                                        <td>Act to which a Participation belongs.</td>
+                                        <td class="text-small">Participation → JurisdictionalAct</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:withinJurisdiction</code></td>
+                                        <td>Jurisdiction within which an act takes place.</td>
+                                        <td class="text-small">JurisdictionalAct → Jurisdiction</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:exercisesJurisdiction</code></td>
+                                        <td>Jurisdiction exercised by an agent.</td>
+                                        <td class="text-small">Agent → Jurisdiction</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:jurisdictionExercisedBy</code></td>
+                                        <td>Inverse of exercisesJurisdiction.</td>
+                                        <td class="text-small">Jurisdiction → Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:decidedBy</code></td>
+                                        <td>Authority that decides a LegalDecision.</td>
+                                        <td class="text-small">LegalDecision → Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:appealsAgainst</code></td>
+                                        <td>Decision appealed by an Appeal.</td>
+                                        <td class="text-small">Appeal → LegalDecision</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:beforeAuthority</code></td>
+                                        <td>Authority before which a procedural act is brought.</td>
+                                        <td class="text-small">ProceduralAct → Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:hasOfficeType</code></td>
+                                        <td>Controlled type of an Office.</td>
+                                        <td class="text-small">Office → OfficeType</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:officeExistsIn</code></td>
+                                        <td>Institution in which an Office exists.</td>
+                                        <td class="text-small">Office → Group</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:holdsOffice</code></td>
+                                        <td>Person who holds an Office.</td>
+                                        <td class="text-small">Person → Office</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:conceptUsed</code></td>
+                                        <td>Historical concept referred to by a HistoricalConceptUse.</td>
+                                        <td class="text-small">HistoricalConceptUse → HistoricalLegalConcept</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:hasLegalArgument</code></td>
+                                        <td>Argument associated with an act.</td>
+                                        <td class="text-small">JurisdictionalAct → LegalArgument</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:argumentInvokesRule</code></td>
+                                        <td>Norm invoked by a LegalArgument.</td>
+                                        <td class="text-small">LegalArgument → NormativeRule</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:sanctions</code></td>
+                                        <td>Actor sanctioned by a Sanction.</td>
+                                        <td class="text-small">Sanction → Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:appointsPerson</code></td>
+                                        <td>Person appointed by an Appointment.</td>
+                                        <td class="text-small">Appointment → Person</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:appointsToOffice</code></td>
+                                        <td>Office to which someone is appointed.</td>
+                                        <td class="text-small">Appointment → Office</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:createsRepresentation</code></td>
+                                        <td>Representation relation created by a GrantOfPower.</td>
+                                        <td class="text-small">GrantOfPower → RepresentationRelation</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:resultsInLegalArrangement</code></td>
+                                        <td>Legal arrangement resulting from an act.</td>
+                                        <td class="text-small">JurisdictionalAct → LegalArrangement</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:attestedIn</code></td>
+                                        <td>Documentary evidence supporting an assertion (broad domain).</td>
+                                        <td class="text-small">— → —</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>leco:documentsAct</code></td>
+                                        <td>Act documented by a segment (broad domain).</td>
+                                        <td class="text-small">— → JurisdictionalAct</td>
+                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="highlight-button-black-border btn btn-small button margin-ten no-margin-lr" href="https://github.com/csalguero10/LegalColonialOntology-LeCO/blob/main/ontology/LeCO.ttl" target="_blank" rel="noopener">See the full ontology (repository)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end ontology section -->
+
+        <!-- packages section -->
+        <section id="packages" class="wow fadeIn padding-twelve bg-gray">
+            <div class="container">
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">08</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Project metrics</span>
+                    </div>
+                </div>
+                <div class="row xs-margin-nineteen xs-no-margin-lr">
+                    <!-- metric item -->
+                    <div class="col-md-3 col-sm-6 counter-style1 text-center border-right sm-margin-eleven sm-no-margin-lr sm-no-margin-top">
+                        <span class="counter-number alt-font font-weight-500">19<span class="text-medium">/20</span></span>
+                        <span class="text-small font-weight-200 letter-spacing-2 text-uppercase margin-one no-margin-lr display-block alt-font">Pilot corpus</span>
+                        <p class="text-small no-margin-lr">documents with a processable transcription. cab-001-058 is kept in the inventory without inventing content.</p>
+                    </div>
+                    <!-- end metric item -->
+                    <!-- metric item -->
+                    <div class="col-md-3 col-sm-6 counter-style1 text-center border-right sm-margin-eleven sm-no-margin-lr sm-no-margin-top sm-no-border">
+                        <span class="counter-number alt-font font-weight-500">11,012</span>
+                        <span class="text-small font-weight-200 letter-spacing-2 text-uppercase margin-one no-margin-lr display-block alt-font">Base triples</span>
+                        <p class="text-small no-margin-lr">in the union graph (corpus_graph.ttl), integrated into 19 named graphs (corpus_dataset.trig), 0 deduplicated.</p>
+                    </div>
+                    <!-- end metric item -->
+                    <!-- metric item -->
+                    <div class="col-md-3 col-sm-6 counter-style1 text-center border-right xs-margin-eleven xs-no-margin-lr xs-no-margin-top">
+                        <span class="counter-number alt-font font-weight-500">19/19</span>
+                        <span class="text-small font-weight-200 letter-spacing-2 text-uppercase margin-one no-margin-lr display-block alt-font">SHACL CORE</span>
+                        <p class="text-small no-margin-lr">documents conformant individually and as a whole. 0 structural violations, 0 conversion warnings.</p>
+                    </div>
+                    <!-- end metric item -->
+                    <!-- metric item -->
+                    <div class="col-md-3 col-sm-6 counter-style1 text-center">
+                        <span class="counter-number alt-font font-weight-500">23,945</span>
+                        <span class="text-small font-weight-200 letter-spacing-2 text-uppercase margin-one no-margin-lr display-block alt-font">Reasoned graph</span>
+                        <p class="text-small no-margin-lr">triples after materialising OWL-RL over corpus + ontology (up from 12,344 before reasoning).</p>
+                    </div>
+                    <!-- end metric item -->
+                </div>
+                <div class="row tight-block">
+                    <div class="col-md-12">
+                        <span class="text-uppercase alt-font black-text display-block margin-eight no-margin-lr">Evolution of QUALITY debt (warnings, not errors)</span>
+                        <table class="table table-bordered quality-evolution-table">
+                            <thead>
+                                <tr><th>Stage</th><th>Result</th><th>Interpretation</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Initial batch</td><td>336 violations</td><td>The profile was too strict and mixed integrity with completeness.</td></tr>
+                                <tr><td>Refined CORE</td><td>19/19 conformant</td><td>The corpus RDF structure is valid.</td></tr>
+                                <tr><td>QUALITY baseline</td><td>309 warnings</td><td>Initial snapshot of semantic incompleteness.</td></tr>
+                                <tr><td>After participant curation</td><td>165 warnings</td><td>Recoverable explicit/contextual participation materialised.</td></tr>
+                                <tr><td>Current status</td><td>163 warnings</td><td>Accepted as pending quality/semantic work, not as a blocker — QUALITY = 0 was never set as a goal.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end packages section -->
+        <!-- therapists section -->
+        <section id="therapists" class="wow fadeIn cover-background">
+            <div class="container">
+                <!-- section title -->
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">09</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">SHACL profiles</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <div class="row">
+                    <!-- shacl profile item -->
+                    <div class="col-md-4 col-sm-4 text-left shacl-profile xs-margin-nineteen xs-no-margin-lr">
+                        <div class="bg-fast-pink separator-line-medium-thick no-margin-lr margin-eight no-margin-top"></div>
+                        <span class="alt-font text-uppercase black-text title-medium font-weight-600 margin-five display-block no-margin-lr no-margin-top">CORE</span>
+                        <span class="alt-font text-small text-uppercase fast-pink-text letter-spacing-1 display-block margin-eight no-margin-lr">Must always pass — minimum validity condition</span>
+                        <p>Validates real structural integrity: every <code>Participation</code> must declare actor, role and act; every semantic annotation must declare target, body, basis and validation status; every concept must belong to its controlled SKOS scheme; every <code>confidenceScore</code> must fall within [0,1].</p>
+                        <p>It does not require the source to be complete — only that what is asserted is well formed. The absence of an authority or jurisdiction in an act is not, by itself, a CORE error.</p>
+                        <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">Current status: 19/19 documents conformant · global validation conformant</span>
+                    </div>
+                    <!-- end shacl profile item -->
+                    <!-- shacl profile item -->
+                    <div class="col-md-4 col-sm-4 text-left shacl-profile xs-margin-nineteen xs-no-margin-lr">
+                        <div class="bg-fast-pink separator-line-medium-thick no-margin-lr margin-eight no-margin-top"></div>
+                        <span class="alt-font text-uppercase black-text title-medium font-weight-600 margin-five display-block no-margin-lr no-margin-top">QUALITY</span>
+                        <span class="alt-font text-small text-uppercase fast-pink-text letter-spacing-1 display-block margin-eight no-margin-lr">sh:Warning — historically legitimate incompleteness</span>
+                        <p>Reports as a warning, not an error, the absence of desirable relations that the source does not always express: <code>withinJurisdiction</code>, <code>decidedBy</code>, <code>sanctions</code>, un participante identificado, <code>appealsAgainst</code>, <code>conceptUseTime</code>.</p>
+                        <p>Each warning is linked to its focus node, TEI segment and evidence text via <code>quality_triage.py</code>. The researcher audits and decides case by case; a relation is never added just to remove a warning.</p>
+                        <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">Current status: 163 documented warnings (down from 336 violations in the initial batch)</span>
+                    </div>
+                    <!-- end shacl profile item -->
+                    <!-- shacl profile item -->
+                    <div class="col-md-4 col-sm-4 text-left shacl-profile xs-margin-nineteen xs-no-margin-lr">
+                        <div class="bg-fast-pink separator-line-medium-thick no-margin-lr margin-eight no-margin-top"></div>
+                        <span class="alt-font text-uppercase black-text title-medium font-weight-600 margin-five display-block no-margin-lr no-margin-top">STRICT</span>
+                        <span class="alt-font text-small text-uppercase fast-pink-text letter-spacing-1 display-block margin-eight no-margin-lr">Gold standards and curated fixtures</span>
+                        <p>Requires strong contextual relations that should not be imposed on every source — intended for the gold standard and curated fixtures, not the general corpus.</p>
+                        <p>The cab-001-002 fixture (Juan de Pineda) is kept as a STRICT and regression case: when the automatic pipeline produces something less complete than the curated fixture, that divergence is treated as a sign of loss in the pipeline, never as a reason to lower the standard.</p>
+                        <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">Artefacts: LeCO_shapes_strict.ttl · test_shacl.py · test_core_cqs.py</span>
+                    </div>
+                    <!-- end shacl profile item -->
+                </div>
+            </div>
+        </section>
+        <!-- end therapists section -->
+        <!-- contact section -->
+        <section id="contact" class="cover-background">
+            <div class="container">
+                <!-- section title -->
+                <div class="row margin-six no-margin-top no-margin-lr">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">10</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Querying and reproducibility</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <div class="row">
+                    <!-- links -->
+                    <div class="col-md-5 col-sm-12 margin-nine no-margin-bottom no-margin-lr xs-text-center xs-no-margin">
+                        <div class="col-md-1 col-sm-1">
+                            <i class="icon-globe icon-small margin-one-half no-margin-lr"></i>
+                        </div>
+                        <div class="col-md-11 col-sm-3 xs-margin-nine xs-no-margin-lr xs-no-margin-top sm-no-padding-left">
+                            <span class="text-uppercase alt-font black-text">Repository</span>
+                            <p class="text-medium"><a class="gray-text" href="#">LegalColonialOntology-LeCO</a></p>
+                        </div>
+                        <div class="col-md-1 col-sm-1 margin-twelve no-margin-lr sm-no-margin">
+                            <i class="icon-search icon-small margin-one-half no-margin-lr"></i>
+                        </div>
+                        <div class="col-md-11 col-sm-3 margin-twelve no-margin-lr sm-no-margin xs-margin-nine xs-no-margin-lr xs-no-margin-top sm-no-padding-left">
+                            <span class="text-uppercase alt-font black-text">LeCO Explorer</span>
+                            <p class="text-medium"><a class="gray-text" href="#">Guided query + SPARQL</a></p>
+                        </div>
+                        <div class="col-md-1 col-sm-1">
+                            <i class="icon-document icon-small margin-one-half no-margin-lr"></i>
+                        </div>
+                        <div class="col-md-11 col-sm-3 sm-no-padding-left">
+                            <span class="text-uppercase alt-font black-text">Full documentation</span>
+                            <p class="text-medium"><a class="gray-text" href="#">XD methodology (PDF)</a></p>
+                        </div>
+                    </div>
+                    <!-- end links -->
+                    <!-- reproducibility -->
+                    <div class="col-md-7 col-sm-12 margin-nine no-margin-bottom no-margin-lr position-relative">
+                        <span class="text-uppercase alt-font black-text display-block margin-eight no-margin-lr no-margin-top">Reproducible pipeline</span>
+                        <pre class="text-small no-margin-lr">pytest -q
+
+python scripts/tei_to_rdf.py build/tei_legal_curated --all \
+  --validate --shacl-profile core
+
+python scripts/build_corpus_graph.py \
+  --input-dir build/rdf_legal_curated \
+  --validate-core --reason
+
+streamlit run app/leco_query_app.py</pre>
+                    </div>
+                    <!-- end reproducibility -->
+                </div>
+            </div>
+        </section>
+        <!-- end contact section -->
+        <!-- footer -->
+        <footer class="wow fadeIn">
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 text-center">
+                            <span class="text-small text-uppercase letter-spacing-1 alt-font">LegalColonialOntology (LeCO) · Version 1.0 · 2 September 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- end footer -->
+        <!-- scroll to top -->
+        <a href="javascript:;" class="scrollToTop"><i class="fa fa-angle-up"></i></a>
+        <!-- end scroll to top -->
+        <!-- javascript libraries -->
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/modernizr.js"></script>
+        <script type="text/javascript" src="js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="js/jquery.easing.1.3.js"></script>
+        <script type="text/javascript" src="js/skrollr.min.js"></script>
+        <script type="text/javascript" src="js/smooth-scroll.js"></script>
+        <script type="text/javascript" src="js/jquery.appear.js"></script>
+        <!-- menu navigation -->
+        <script type="text/javascript" src="js/jquery.nav.js"></script>
+        <!-- animation -->
+        <script type="text/javascript" src="js/wow.min.js"></script>
+        <!-- page scroll -->
+        <script type="text/javascript" src="js/page-scroll.js"></script>
+        <!-- owl carousel -->
+        <script type="text/javascript" src="js/owl.carousel.min.js"></script>
+        <!-- counter -->
+        <script type="text/javascript" src="js/jquery.countTo.js"></script>
+        <!-- parallax -->
+        <script type="text/javascript" src="js/jquery.parallax-1.1.3.js"></script>
+        <!-- magnific popup -->
+        <script type="text/javascript" src="js/jquery.magnific-popup.min.js"></script>
+        <!-- portfolio with shorting tab -->
+        <script type="text/javascript" src="js/isotope.pkgd.min.js"></script>
+        <!-- images loaded -->
+        <script type="text/javascript" src="js/imagesloaded.pkgd.min.js"></script>
+        <!-- pull menu -->
+        <script type="text/javascript" src="js/classie.js"></script>
+        <!-- counter  -->
+        <script type="text/javascript" src="js/counter.js"></script>
+        <!-- fit video  -->
+        <script type="text/javascript" src="js/jquery.fitvids.js"></script>
+        <!-- setting -->
+        <script type="text/javascript" src="js/main.js"></script>
+    </body>
+</html>

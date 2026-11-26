@@ -67,6 +67,20 @@
                document flow instead. */
             #treatments .treatments-box-text, #cqs .treatments-box-text { min-height: 0; border: none; }
             #treatments .treatments-box-text-sub, #cqs .treatments-box-text-sub { position: static; transform: none; }
+            /* "Alcance y principios": vertically center the image against the text column on desktop */
+            @media (min-width: 992px) {
+                .about-row { display: flex; align-items: center; }
+                .about-row::before, .about-row::after { display: none; }
+                .about-row .about-img { transform: translateY(-40px); }
+            }
+            .about-row .about-img { width: 100%; margin: 0 auto; }
+            /* ES | EN switch: floating box fixed to the bottom-left corner, outside the navbar
+               (the scroll-to-top arrow sits bottom-right). */
+            .lang-switch { position: fixed; left: 20px; bottom: 20px; z-index: 9999; display: inline-flex; border: 1.5px solid #c8860a; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-family: inherit; line-height: 1; }
+            .lang-switch > a { display: inline-block; padding: 9px 13px; color: #c8860a; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+            .lang-switch > a:hover { background: #f0dfb5; color: #8f6110; }
+            .lang-switch > a.lang-current { background: #c8860a; color: #fff; pointer-events: none; }
+            @media (max-width: 767px) { .lang-switch { left: 12px; bottom: 12px; } .lang-switch > a { padding: 8px 11px; } }
         </style>
     </head>
     <body>
@@ -85,6 +99,7 @@
                     </div>
                     <div class="col-lg-10 col-md-9 col-sm-9 collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                         <ul class="nav navbar-nav">
+                            <li><a href="#introduction" class="inner-link">Introducción</a></li>
                             <li><a href="#about" class="inner-link">Proyecto</a></li>
                             <li><a href="#methodology" class="inner-link">Metodología</a></li>
                             <li><a href="#treatments" class="inner-link">Pipeline</a></li>
@@ -96,6 +111,9 @@
             </div>
         </nav>
         <!-- end navigation -->
+        <!-- language switch -->
+        <div class="lang-switch alt-font" role="navigation" aria-label="Language / Idioma"><a href="leco.html" class="lang-current" hreflang="es" lang="es">ES</a><a href="leco-en.html" hreflang="en" lang="en">EN</a></div>
+        <!-- end language switch -->
         <!-- slider -->
         <section id="home" class="no-padding">
             <div class="owl-slider-full owl-carousel owl-theme light-pagination square-pagination dark-pagination-without-next-prev-arrow main-slider">
@@ -122,25 +140,52 @@
             </div>
         </section>
         <!-- end slider -->
+        <!-- introduction section -->
+        <section id="introduction" class="wow fadeIn">
+            <div class="container">
+                <!-- section title -->
+                <div class="row padding-thirteen no-padding-lr no-padding-top">
+                    <div class="col-md-12 col-sm-12 text-center">
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">01</span></span>
+                        <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Introducción</span>
+                    </div>
+                </div>
+                <!-- end section title -->
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 col-sm-12">
+                        <span class="text-extra-large margin-ten no-margin-lr no-margin-top display-inline-block alt-font black-text">LegalColonialOntology (LeCO) es una ontología para el análisis semántico de la documentación jurídica colonial.</span>
+                        <p class="text-medium"><strong>Origen y aporte.</strong> LeCO se construyó a partir de documentos del Archivo Histórico Regional de Boyacá (Tunja, Boyacá, Colombia), digitalizados en alianza con Neogranadina, con el apoyo de la Universidad de California, Santa Bárbara, y del Yale University Library Digital Humanities Laboratory. Estos documentos están alojados en <a href="https://zasqua.org" target="_blank" rel="noopener">Zasqua</a>, cuyos catálogos y descripciones son de libre acceso. De su estudio surgió la propuesta de esta ontología, cuyo aporte principal son las distinciones jurídico-históricas necesarias para representar el gobierno de la justicia colonial, conectadas con RiC-O, CIDOC CRM, PROV-O, SKOS y OWL-Time.</p>
+                        <p class="text-medium"><strong>Cómo se construyó.</strong> El diseño siguió la metodología eXtreme Design (XD): un desarrollo colaborativo, incremental y modular, dirigido por requisitos y pruebas, que reutiliza patrones y recursos ontológicos existentes. El punto de partida fueron problemas historiográficos concretos y un caso documental controlado, el acta <em>cab-001-002</em> sobre Juan de Pineda (1547), que funcionó como <em>gold standard</em>. Su narrativa archivística se descompuso en segmentos TEI, entidades, actos jurisdiccionales, roles, jurisdicciones, conceptos históricos, evidencias y relaciones; esas necesidades se formularon como Competency Questions (CQ), las decisiones se probaron con RDF, SPARQL y SHACL, y los patrones resultantes se trasladaron al resto del corpus.</p>
+                        <p class="text-medium"><strong>Cómo evolucionó.</strong> La ontología maduró mediante ciclos de prueba y refactorización. Las 37 CQ del dominio alcanzaron cobertura funcional, y un subconjunto de 12 CQ núcleo quedó como suite mínima de regresión. El control de calidad terminó organizado en tres perfiles SHACL: <strong>CORE</strong> para la integridad estructural, <strong>QUALITY</strong> para la incompletitud históricamente legítima y <strong>STRICT</strong> para los <em>fixtures</em> y <em>gold standards</em>. Esta separación fue decisiva: en una fuente fragmentaria, la ausencia de una autoridad, una jurisdicción o un participante dejó de tratarse como un error de datos.</p>
+                        <p class="text-medium"><strong>Resultado actual.</strong> Un pipeline reproducible — fuentes y metadatos → TEI fuente → TEI-LeCO curado → RDF por documento → SHACL → razonamiento → knowledge graph → SPARQL e interfaz de consulta. Los 19 documentos procesables son conformes con CORE tanto individual como globalmente. El grafo del corpus reúne 11.012 triples base en 19 named graphs; al incorporar la ontología y materializar las inferencias OWL-RL, el grafo razonado alcanza 23.945 triples.</p>
+                        <div class="text-center margin-ten no-margin-lr">
+                            <a class="highlight-button-black-border btn btn-small button" href="https://zasqua.org/co-ahrb/" target="_blank" rel="noopener">Ver el fondo en Zasqua</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end introduction section -->
         <!-- about section -->
         <section id="about" class="wow fadeIn bg-gray">
             <div class="container">
                 <!-- section title -->
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">01</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">02</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Alcance y principios</span>
                     </div>
                 </div>
                 <!-- end section title -->
                 <!-- text -->
-                <div class="row">
-                    <div class="col-md-5 col-sm-4 sm-margin-eleven sm-no-margin-lr">
-                        <img src="img/intro.jpg" alt="Documentación jurídica colonial" class="img-responsive">
+                <div class="row about-row">
+                    <div class="col-md-6 col-sm-12 sm-margin-eleven sm-no-margin-lr text-center">
+                        <img src="img/intro.jpg" alt="Documentación jurídica colonial" class="img-responsive about-img">
                     </div>
-                    <div class="col-md-7 col-sm-8">
-                        <span class="text-extra-large margin-ten no-margin-lr no-margin-top display-inline-block alt-font black-text">Disponer de catálogos, transcripciones o imágenes no equivale a disponer de acceso semántico a instituciones, actuaciones, jurisdicciones, oficios y conceptos históricos.</span>
-                        <p class="text-medium">LeCO se construyó con eXtreme Design (XD): desarrollo colaborativo, incremental y dirigido por Competency Questions, partiendo de un caso documental controlado — el acta de cab-001-002 sobre Juan de Pineda (1547) — antes de escalar al resto del corpus.</p>
+                    <div class="col-md-6 col-sm-12">
+                        <span class="text-extra-large margin-ten no-margin-lr no-margin-top display-inline-block alt-font black-text">Digitalizar no basta: sin un grafo de conocimiento, los documentos jurídicos coloniales siguen siendo de difícil acceso.</span>
+                        <p class="text-medium">Los documentos jurídicos coloniales contienen información valiosa para comprender las dinámicas sociales y políticas de los territorios que hoy conforman América Latina. Sin embargo, uno de los retos más significativos del Sur Global ha sido emprender su digitalización: muchos de estos documentos están custodiados por archivos locales o instituciones que no cuentan con los recursos necesarios para digitalizarlos, catalogarlos y extraer su información.</p>
+                        <p class="text-medium">Por eso, muchos procesos de conservación se limitan hoy a producir imágenes de los documentos. Si estas fuentes no se convierten en grafos de conocimiento, permanecen como objetos aislados y de difícil acceso, tanto para el público general como para los investigadores. LeCO surge de esa necesidad.</p>
                         <ul class="text-medium">
                             <li><strong>Jurisdicción no es lugar.</strong> Se modela como entidad jurídica separada de los lugares.</li>
                             <li><strong>Persona, oficio y rol procesal son entidades distintas.</strong> Juan de Pineda es persona; Alcalde es oficio; Apelante es un rol contextual.</li>
@@ -163,7 +208,7 @@
                 <!-- section title -->
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">02</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">03</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Metodología: eXtreme Design (XD)</span>
                     </div>
                 </div>
@@ -254,7 +299,7 @@
             <div class="container">
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">03</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">04</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Gold standard: por qué un solo documento</span>
                     </div>
                 </div>
@@ -287,7 +332,7 @@
                 <!-- section title -->
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">04</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">05</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Pipeline TEI → LeCO/RDF</span>
                     </div>
                 </div>
@@ -355,20 +400,20 @@
                                             <span class="text-small medium-gray-text text-uppercase letter-spacing-1 alt-font display-block margin-eight no-margin-lr">Capa 2 de la arquitectura de tres capas: catalogación / texto-evidencia / interpretación</span>
                                             <div class="example-box">
                                                 <span class="example-label">Ejemplo — cab-001-002</span>
-                                                <p>No se tokeniza palabra por palabra. Primero se hace una <strong>segmentación jurídico-discursiva</strong>: el documento tiene seis unidades, cada una con su propio contenido jurídico.</p>
+                                                <p>No se tokeniza palabra por palabra. Primero se hace una <strong>segmentación jurídico-discursiva</strong>: el documento tiene cinco unidades (<code>s001</code>–<code>s005</code> en el TEI), cada una con su propio contenido jurídico.</p>
                                                 <div class="table-responsive">
                                                     <table class="table table-bordered">
                                                         <thead><tr><th>Seg.</th><th>Texto</th><th>Elementos</th></tr></thead>
                                                         <tbody>
-                                                            <tr><td>S1</td><td>"El día 2 de septiembre 1547, se reunierón los señores Justicia y Regimiento…"</td><td>fecha; institución/cuerpo; reunión; finalidad; Real Servicio</td></tr>
-                                                            <tr><td>S2</td><td>"En la reunión informó el Alcalde Ordinario, para viajar a las provincias de Perú."</td><td>actor; oficio; acción; desplazamiento; territorio</td></tr>
-                                                            <tr><td>S3</td><td>"Los señores capitulares, acordaron ponerlo preso y encargar en su remplazo a don Pedro Vasquez."</td><td>actor colectivo; decisión; sanción; nombramiento/reemplazo; nuevo funcionario</td></tr>
-                                                            <tr><td>S4</td><td>"El Alcalde Juan de Pineda compareció ante la Real Audencia para apelar la sanción…"</td><td>Pineda → parte/apelante → Audiencia → apelación → sanción</td></tr>
-                                                            <tr><td>S5</td><td>"argumento que se encontraba gestionado lo de su nombramiento como Procurador."</td><td>actor; argumento; nombramiento; oficio de procurador; justificación de conducta</td></tr>
-                                                            <tr><td>S6</td><td>"Se ordenó investigar las acciones y comportamiento del señor Pineda…"</td><td>acto procesal; investigación; objeto investigado; autoridad; eventual decisión</td></tr>
+                                                            <tr><td>S1</td><td>"El día 2 de septiembre 1547, se reunierón los señores Justicia y Regimiento, con el fin de tratar los asuntos del Real Servicio."</td><td>fecha (2-IX-1547); cuerpo capitular (Justicia y Regimiento = Cabildo de Tunja); sesión; finalidad; concepto político-jurídico <em>Real Servicio</em></td></tr>
+                                                            <tr><td>S2</td><td>"En la reunión informó el Alcalde Ordinario, para viajar a las provincias de Perú."</td><td>oficio (Alcalde Ordinario, titular aún no nombrado); acto de informar; intención de viaje; lugar (Perú)</td></tr>
+                                                            <tr><td>S3</td><td>"Los señores capitulares, acordaron ponerlo preso y encargar en su remplazo a don Pedro Vasquez."</td><td>actor colectivo (capitulares); decisión (<em>acordaron</em>); sanción: prisión (<em>ponerlo preso</em>); reemplazo/nombramiento; persona (Pedro Vasquez)</td></tr>
+                                                            <tr><td>S4</td><td>"El Alcalde Juan de Pineda compareció ante la Real Audencia para apelar la sanción, argumento que se encontraba gestionado lo de su nombramiento como Procurador."</td><td>persona (Juan de Pineda) + oficio (Alcalde); comparecencia; autoridad de revisión (Real Audiencia); apelación contra la sanción de S3; argumento: nombramiento en trámite como Procurador</td></tr>
+                                                            <tr><td>S5</td><td>"Se ordenó investigar las acciones y comportamiento del señor Pineda, para fallar por su incumplimiento con el deber de Alcalde Ordinario."</td><td>orden (autoridad no explícita); investigación de la conducta de Pineda; finalidad: fallo; fundamento normativo: incumplimiento del deber de Alcalde Ordinario</td></tr>
                                                         </tbody>
                                                     </table>
                                                 </div>
+                                                <p class="text-small medium-gray-text">Texto citado tal como aparece en la transcripción de Zasqua (se conserva la ortografía: <em>reunierón</em>, <em>remplazo</em>, <em>Audencia</em>, <em>argumento</em> por <em>argumentó</em>). La marca final <em>[Acta]</em> indica el tipo documental y no constituye un segmento jurídico.</p>
                                                 <p class="no-margin-bottom">Esto ya muestra algo importante: <strong>el documento no es una sola acción jurídica — es una secuencia de actos</strong>.</p>
                                             </div>
                                             <div class="treatments-box-number alt-font fast-pink-text font-weight-600 position-relative">02</div>
@@ -563,7 +608,7 @@ data:catalog_org_002
                                             <p><code>Cross-document local subjects = 0</code> confirma que no hubo colisiones accidentales de URI entre documentos — pero no significa que las entidades históricamente idénticas ya estén reconciliadas. "Cabildo de Tunja" puede existir todavía como recursos distintos entre documentos; la reconciliación interdocumental es una fase futura.</p>
                                             <div class="example-box">
                                                 <span class="example-label">Ejemplo — cab-001-002</span>
-                                                <p>Encadenando las relaciones de S1–S6, cab-001-002 ya arma prácticamente un pequeño knowledge graph por sí solo:</p>
+                                                <p>Encadenando las relaciones de S1–S5, cab-001-002 ya arma prácticamente un pequeño knowledge graph por sí solo:</p>
                                                 <div class="flow">Juan de Pineda
     ↓ ocupa
 Alcalde Ordinario
@@ -662,7 +707,7 @@ ORDER BY ?person ?act</pre>
             <div class="container">
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">05</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">06</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Competency Questions</span>
                     </div>
                 </div>
@@ -986,7 +1031,7 @@ ORDER BY ?decision ?argument</code></pre>
             <div class="container">
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">06</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">07</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Clases y propiedades de LeCO</span>
                     </div>
                 </div>
@@ -1305,7 +1350,7 @@ ORDER BY ?decision ?argument</code></pre>
                                 </div>
                             </div>
                         </div>
-                        <a class="highlight-button-black-border btn btn-small button margin-ten no-margin-lr inner-link" href="#contact">Ver ontología completa (repositorio)</a>
+                        <a class="highlight-button-black-border btn btn-small button margin-ten no-margin-lr" href="https://github.com/csalguero10/LegalColonialOntology-LeCO/blob/main/ontology/LeCO.ttl" target="_blank" rel="noopener">Ver ontología completa (repositorio)</a>
                     </div>
                 </div>
             </div>
@@ -1317,7 +1362,7 @@ ORDER BY ?decision ?argument</code></pre>
             <div class="container">
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">07</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">08</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Métricas del proyecto</span>
                     </div>
                 </div>
@@ -1377,7 +1422,7 @@ ORDER BY ?decision ?argument</code></pre>
                 <!-- section title -->
                 <div class="row padding-thirteen no-padding-lr no-padding-top">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">08</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">09</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Perfiles SHACL</span>
                     </div>
                 </div>
@@ -1423,7 +1468,7 @@ ORDER BY ?decision ?argument</code></pre>
                 <!-- section title -->
                 <div class="row margin-six no-margin-top no-margin-lr">
                     <div class="col-md-12 col-sm-12 text-center">
-                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">09</span></span>
+                        <span class="text-uppercase title-extra-large alt-font text-decoration-line-through fast-pink-text "><span class="display-block">10</span></span>
                         <span class="text-uppercase title-small alt-font font-weight-600 dark-gray-text letter-spacing-2">Consulta y reproducibilidad</span>
                     </div>
                 </div>

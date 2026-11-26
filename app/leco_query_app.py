@@ -33,54 +33,262 @@ PREFIX time: <http://www.w3.org/2006/time#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 """
 
+# ---------------------------------------------------------------------------
+# Interface languages. Widgets store language-independent values (query kinds,
+# LeCO class names, None for "all") and only *display* translated labels via
+# format_func, so switching language keeps the current selections.
+# ---------------------------------------------------------------------------
+LANGUAGES = {"en": "English", "es": "Español"}
+
+# query kind -> (English label, Spanish label)
 QUERY_TYPES = {
-    "Documentos del corpus": "documents",
-    "Personas e instituciones que participan en actos": "participants",
-    "Apelaciones": "appeals",
-    "Decisiones y autoridades": "decisions",
-    "Sanciones": "sanctions",
-    "Poder y representación": "representation",
-    "Arreglos jurídicos (repartimiento/encomienda)": "legal_arrangements",
-    "Argumentos y reglas normativas": "legal_arguments",
-    "Oficios": "offices",
-    "Actos y jurisdicciones": "jurisdictions",
-    "Conceptos históricos": "concepts",
-    "Tipos de actos": "act_types",
+    "documents": ("Corpus documents", "Documentos del corpus"),
+    "participants": ("People and institutions taking part in acts", "Personas e instituciones que participan en actos"),
+    "appeals": ("Appeals", "Apelaciones"),
+    "decisions": ("Decisions and authorities", "Decisiones y autoridades"),
+    "sanctions": ("Sanctions", "Sanciones"),
+    "representation": ("Powers of attorney and representation", "Poder y representación"),
+    "legal_arrangements": ("Legal arrangements (repartimiento/encomienda)", "Arreglos jurídicos (repartimiento/encomienda)"),
+    "legal_arguments": ("Arguments and normative rules", "Argumentos y reglas normativas"),
+    "offices": ("Offices", "Oficios"),
+    "jurisdictions": ("Acts and jurisdictions", "Actos y jurisdicciones"),
+    "concepts": ("Historical concepts", "Conceptos históricos"),
+    "act_types": ("Act types", "Tipos de actos"),
 }
 
+# LeCO class (None = all) -> (English label, Spanish label)
 ACT_TYPES = {
-    "Todos": None,
-    "Apelación": "Appeal",
-    "Sanción": "Sanction",
-    "Nombramiento": "Appointment",
-    "Investigación": "Investigation",
-    "Comparecencia": "Appearance",
-    "Petición": "Petition",
-    "Testimonio": "Testimony",
-    "Notificación": "Notification",
-    "Presentación": "Presentation",
-    "Poder": "GrantOfPower",
-    "Pregón": "Proclamation",
-    "Lectura": "ReadingAct",
-    "Obediencia": "Obedience",
-    "Juramento": "Oath",
+    None: ("All", "Todos"),
+    "Appeal": ("Appeal", "Apelación"),
+    "Sanction": ("Sanction", "Sanción"),
+    "Appointment": ("Appointment", "Nombramiento"),
+    "Investigation": ("Investigation", "Investigación"),
+    "Appearance": ("Appearance", "Comparecencia"),
+    "Petition": ("Petition", "Petición"),
+    "Testimony": ("Testimony", "Testimonio"),
+    "Notification": ("Notification", "Notificación"),
+    "Presentation": ("Presentation", "Presentación"),
+    "GrantOfPower": ("Power of attorney", "Poder"),
+    "Proclamation": ("Proclamation", "Pregón"),
+    "ReadingAct": ("Reading", "Lectura"),
+    "Obedience": ("Obedience", "Obediencia"),
+    "Oath": ("Oath", "Juramento"),
 }
 
+# Historical office names are kept in Spanish in both languages (with a gloss in English).
 OFFICE_TYPES = {
-    "Todos": None,
-    "Alcalde": "MayorOfficeType",
-    "Juez": "JudgeOfficeType",
-    "Regidor": "RegidorOfficeType",
-    "Alguacil": "BailiffOfficeType",
-    "Procurador": "ProcuradorOfficeType",
-    "Escribano": "NotaryOfficeType",
-    "Gobernador": "GovernorOfficeType",
-    "Capitán": "CaptainOfficeType",
-    "Oidor": "OidorOfficeType",
-    "Corregidor": "CorregidorOfficeType",
-    "Contador": "AccountantOfficeType",
-    "Cardenal": "CardinalOfficeType",
+    None: ("All", "Todos"),
+    "MayorOfficeType": ("Alcalde (mayor)", "Alcalde"),
+    "JudgeOfficeType": ("Juez (judge)", "Juez"),
+    "RegidorOfficeType": ("Regidor (councillor)", "Regidor"),
+    "BailiffOfficeType": ("Alguacil (bailiff)", "Alguacil"),
+    "ProcuradorOfficeType": ("Procurador", "Procurador"),
+    "NotaryOfficeType": ("Escribano (notary)", "Escribano"),
+    "GovernorOfficeType": ("Gobernador (governor)", "Gobernador"),
+    "CaptainOfficeType": ("Capitán (captain)", "Capitán"),
+    "OidorOfficeType": ("Oidor (Audiencia judge)", "Oidor"),
+    "CorregidorOfficeType": ("Corregidor", "Corregidor"),
+    "AccountantOfficeType": ("Contador (accountant)", "Contador"),
+    "CardinalOfficeType": ("Cardenal (cardinal)", "Cardenal"),
 }
+
+UI = {
+    "en": {
+        "caption": "Guided historical querying and SPARQL editor for the colonial knowledge graph.",
+        "missing_artifact": "Missing artefact {path}. Build build/corpus/ first.",
+        "sidebar_header": "Semantic source",
+        "graph": "Graph",
+        "asserted": "Asserted",
+        "reasoned": "Reasoned",
+        "triples": "Triples",
+        "n_documents": "{n} documents in the dataset.",
+        "reload": "Reload graphs",
+        "tabs": ["Guided query", "SPARQL", "Explore entity", "Quality", "Help"],
+        "guided_header": "Build a query without writing SPARQL",
+        "what_query": "What do you want to query?",
+        "document": "Document",
+        "all_documents": "All documents",
+        "max_results": "Maximum results",
+        "act_type": "Act type",
+        "office_type": "Office type",
+        "only_known": "Only show cases where the relation is identified",
+        "info_participants": "`hasParticipant` can point to people or institutions; the finer-grained role is modelled separately.",
+        "info_concepts": "LeCO distinguishes the historical concept from the concrete use of that concept in a text.",
+        "warn_jurisdictions": "With \"All\" act types, this query filters by leco:JurisdictionalAct, which is only assigned directly through OWL/RDFS reasoning. On the Asserted graph it will return no results unless you pick a specific act type or switch to Reasoned.",
+        "warn_act_types": "For act hierarchies, the Reasoned graph is usually more complete.",
+        "reasoned_doc_filter": "On the reasoned graph the document filter is applied by URI prefix, because reasoning does not preserve named graphs.",
+        "run_query": "Run query",
+        "show_sparql": "Show generated SPARQL",
+        "n_results": "{n} result(s).",
+        "download_results_csv": "Download results as CSV",
+        "sparql_header": "SPARQL editor",
+        "saved_query": "Saved query",
+        "new_query": "New",
+        "run_sparql": "Run SPARQL",
+        "download_turtle": "Download Turtle",
+        "n_rows": "{n} row(s).",
+        "download_csv": "Download CSV",
+        "search_header": "Search by name",
+        "search_label": "Name or label (person, institution, office, concept...)",
+        "search_placeholder": "Juan de Pineda, Cabildo, escribano...",
+        "no_matches": "No matches.",
+        "pick_result": "— pick one of the results —",
+        "results": "Results",
+        "explore_header": "Explore a URI",
+        "uri_label": "URI of a person, institution, act, office, concept or segment",
+        "uri_no_relations": "This URI has no relations in the selected graph.",
+        "col_direction": "direction",
+        "col_predicate": "predicate",
+        "col_value": "value",
+        "quality_header": "QUALITY completeness debt",
+        "quality_caption": (
+            "sh:Warning results of the QUALITY profile on build/tei_legal_curated (the current final layer). "
+            "They do not block CORE: they express documented evidential incompleteness, not errors. See QUALITY.md §3."
+        ),
+        "quality_missing": "build/shacl_quality_legal_analysis_summary.csv was not found. Generate it with:",
+        "quality_metric": "Documented QUALITY warnings",
+        "all_m": "All",
+        "all_f": "All",
+        "property": "Property (result_path)",
+        "top_patterns": "Most frequent patterns across the whole corpus (ignoring the filters above):",
+        "no_result_path": "(no resultPath)",
+        "download_summary_csv": "Download summary as CSV",
+        "detail_expander": "Show individual cases (detail)",
+        "detail_missing": "build/shacl_quality_legal_analysis.csv not found.",
+        "help": """
+### Guided query
+Generates SPARQL automatically. **Show generated SPARQL** lets you document or learn the query without having to write it.
+
+### Asserted vs. reasoned
+**Asserted** contains the materialised corpus graph. **Reasoned** adds OWL/RDFS consequences; for example, an `Appeal` can be retrieved as a `JurisdictionalAct` because LeCO defines that hierarchy.
+
+### Document filter
+On the asserted graph, the document's named graph is used. On the reasoned graph, the document URI prefix is used, because the OWL-RL closure was materialised in a single union graph.
+
+### Search by name
+In "Explore entity" you can search by label (name of a person, institution, office, concept...) before you need the exact URI. Picking a result loads its URI below automatically.
+
+### Quality tab
+Shows the `sh:Warning` results of the QUALITY profile already documented in `QUALITY.md` §3 — accepted evidential incompleteness, not conversion errors. It is regenerated with `scripts/analyze_shacl_reports.py`.
+
+### Historiographical caveat
+An empty cell may be an incompleteness deliberately kept by QUALITY, not necessarily an error.
+""",
+    },
+    "es": {
+        "caption": "Consulta histórica guiada y editor SPARQL para el knowledge graph colonial.",
+        "missing_artifact": "Falta el artefacto {path}. Construye primero build/corpus/.",
+        "sidebar_header": "Fuente semántica",
+        "graph": "Grafo",
+        "asserted": "Afirmado",
+        "reasoned": "Razonado",
+        "triples": "Triples",
+        "n_documents": "{n} documentos en el dataset.",
+        "reload": "Recargar grafos",
+        "tabs": ["Consulta guiada", "SPARQL", "Explorar entidad", "Calidad", "Ayuda"],
+        "guided_header": "Construir una consulta sin escribir SPARQL",
+        "what_query": "¿Qué quieres consultar?",
+        "document": "Documento",
+        "all_documents": "Todos los documentos",
+        "max_results": "Máximo de resultados",
+        "act_type": "Tipo de acto",
+        "office_type": "Tipo de oficio",
+        "only_known": "Mostrar solo casos con la relación identificada",
+        "info_participants": "`hasParticipant` puede referirse a personas o instituciones; el rol fino se modela aparte.",
+        "info_concepts": "LeCO distingue el concepto histórico del uso concreto del concepto en un texto.",
+        "warn_jurisdictions": "Con \"Todos\" los tipos de acto, esta consulta filtra por leco:JurisdictionalAct, que solo se asigna directamente vía razonamiento OWL/RDFS. En el grafo Afirmado no devolverá resultados salvo que elijas un tipo de acto específico o cambies a Razonado.",
+        "warn_act_types": "Para jerarquías de actos, el grafo Razonado suele ser más completo.",
+        "reasoned_doc_filter": "En el grafo razonado el filtro documental se aplica por prefijo URI, porque el razonamiento no conserva named graphs.",
+        "run_query": "Consultar",
+        "show_sparql": "Ver SPARQL generado",
+        "n_results": "{n} resultado(s).",
+        "download_results_csv": "Descargar resultados CSV",
+        "sparql_header": "Editor SPARQL",
+        "saved_query": "Consulta guardada",
+        "new_query": "Nueva",
+        "run_sparql": "Ejecutar SPARQL",
+        "download_turtle": "Descargar Turtle",
+        "n_rows": "{n} fila(s).",
+        "download_csv": "Descargar CSV",
+        "search_header": "Buscar por nombre",
+        "search_label": "Nombre o etiqueta (persona, institución, oficio, concepto...)",
+        "search_placeholder": "Juan de Pineda, Cabildo, escribano...",
+        "no_matches": "Sin coincidencias.",
+        "pick_result": "— elegir de los resultados —",
+        "results": "Resultados",
+        "explore_header": "Explorar una URI",
+        "uri_label": "URI de una persona, institución, acto, oficio, concepto o segmento",
+        "uri_no_relations": "La URI no tiene relaciones en el grafo seleccionado.",
+        "col_direction": "dirección",
+        "col_predicate": "predicado",
+        "col_value": "valor",
+        "quality_header": "Deuda de completitud QUALITY",
+        "quality_caption": (
+            "Advertencias sh:Warning del perfil QUALITY sobre build/tei_legal_curated (capa final vigente). "
+            "No bloquean CORE: expresan incompletitud evidencial documentada, no errores. Ver QUALITY.md §3."
+        ),
+        "quality_missing": "No se encontró build/shacl_quality_legal_analysis_summary.csv. Genéralo con:",
+        "quality_metric": "Advertencias QUALITY documentadas",
+        "all_m": "Todos",
+        "all_f": "Todas",
+        "property": "Propiedad (result_path)",
+        "top_patterns": "Patrones más frecuentes en todo el corpus (sin aplicar los filtros de arriba):",
+        "no_result_path": "(sin resultPath)",
+        "download_summary_csv": "Descargar resumen CSV",
+        "detail_expander": "Ver casos individuales (detalle)",
+        "detail_missing": "build/shacl_quality_legal_analysis.csv no encontrado.",
+        "help": """
+### Consulta guiada
+Genera SPARQL automáticamente. **Ver SPARQL generado** permite documentar o aprender la consulta sin obligar a escribirla.
+
+### Afirmado vs. razonado
+**Afirmado** contiene el grafo materializado del corpus. **Razonado** añade consecuencias OWL/RDFS; por ejemplo, una `Appeal` puede recuperarse como `JurisdictionalAct` porque LeCO define esa jerarquía.
+
+### Filtro por documento
+En el grafo afirmado se usa el named graph del documento. En el razonado se usa el prefijo URI documental porque el cierre OWL-RL se materializó en un grafo unión.
+
+### Buscar por nombre
+En "Explorar entidad" puedes buscar por etiqueta (nombre de persona, institución, oficio, concepto...) antes de necesitar la URI exacta. Elegir un resultado carga su URI abajo automáticamente.
+
+### Pestaña Calidad
+Muestra las advertencias `sh:Warning` del perfil QUALITY ya documentadas en `QUALITY.md` §3 — incompletitud evidencial aceptada, no errores de conversión. Se regenera con `scripts/analyze_shacl_reports.py`.
+
+### Advertencia historiográfica
+Una celda vacía puede ser una incompletitud deliberadamente conservada por QUALITY, no necesariamente un error.
+""",
+    },
+}
+
+LANG = "en"  # set from the sidebar selector before any UI is drawn
+
+
+def t(key: str, **kwargs):
+    value = UI[LANG][key]
+    return value.format(**kwargs) if kwargs else value
+
+
+def label_of(mapping: dict, key):
+    """Display label of a language-independent option for the current language."""
+    en, es = mapping[key]
+    return en if LANG == "en" else es
+
+
+def lkey(name: str, options: list):
+    """Per-language widget key for a selectbox/radio with translated labels.
+
+    Streamlit's browser side identifies the chosen option by its *displayed* label, so a
+    widget whose labels change with the language can hand back a stale label (e.g. "New")
+    instead of an option value. Each language therefore gets its own widget key; the
+    selection made in the other language is copied over so switching keeps it.
+    """
+    key = f"{name}_{LANG}"
+    if key not in st.session_state:
+        for other in LANGUAGES:
+            prev = st.session_state.get(f"{name}_{other}")
+            if other != LANG and prev in options:
+                st.session_state[key] = prev
+                break
+    return key
 
 
 def local_name(uri: str) -> str:
@@ -347,14 +555,16 @@ def make_guided_query(kind: str, *, limit: int, doc_id: str | None, graph_uri: s
     raise ValueError(kind)
 
 
+
 def entity_relations(graph: Graph, uri: str):
+    """Outgoing (→) and incoming (←) relations of a node; columns: direction, predicate, value."""
     node = URIRef(uri)
     rows = []
     for p, o in graph.predicate_objects(node):
-        rows.append({"dirección": "→", "predicado": str(p), "valor": str(o)})
+        rows.append({"direction": "→", "predicate": str(p), "value": str(o)})
     for s, p in graph.subject_predicates(node):
-        rows.append({"dirección": "←", "predicado": str(p), "valor": str(s)})
-    return pd.DataFrame(rows)
+        rows.append({"direction": "←", "predicate": str(p), "value": str(s)})
+    return pd.DataFrame(rows, columns=["direction", "predicate", "value"])
 
 
 def sparql_escape(value: str) -> str:
@@ -386,12 +596,22 @@ LIMIT {limit}
 
 
 st.set_page_config(page_title="LeCO Explorer", page_icon="⚖️", layout="wide")
+
+with st.sidebar:
+    LANG = st.radio(
+        "Language / Idioma",
+        list(LANGUAGES),
+        format_func=LANGUAGES.get,
+        horizontal=True,
+        key="lang",
+    )
+
 st.title("LeCO Explorer")
-st.caption("Consulta histórica guiada y editor SPARQL para el knowledge graph colonial.")
+st.caption(t("caption"))
 
 for path in (ASSERTED, REASONED, DATASET):
     if not path.exists():
-        st.error(f"Falta el artefacto {path}. Construye primero build/corpus/.")
+        st.error(t("missing_artifact", path=path))
         st.stop()
 
 asserted = load_graph(ASSERTED)
@@ -402,50 +622,61 @@ doc_graphs = dict(documents)
 prefixes = document_prefixes(dataset)
 
 with st.sidebar:
-    st.header("Fuente semántica")
-    source = st.radio("Grafo", ["Afirmado", "Razonado"])
-    active = asserted if source == "Afirmado" else reasoned
-    st.metric("Triples", f"{len(active):,}")
-    st.caption(f"{len(documents)} documentos en el dataset.")
-    if st.button("Recargar grafos"):
+    st.header(t("sidebar_header"))
+    source = st.radio(t("graph"), ["asserted", "reasoned"], format_func=t,
+                      key=lkey("source", ["asserted", "reasoned"]))
+    if source not in ("asserted", "reasoned"):
+        source = "asserted"
+    active = asserted if source == "asserted" else reasoned
+    st.metric(t("triples"), f"{len(active):,}")
+    st.caption(t("n_documents", n=len(documents)))
+    if st.button(t("reload")):
         st.cache_resource.clear()
         st.rerun()
 
-tab_guided, tab_sparql, tab_entity, tab_quality, tab_help = st.tabs(
-    ["Consulta guiada", "SPARQL", "Explorar entidad", "Calidad", "Ayuda"]
-)
+tab_guided, tab_sparql, tab_entity, tab_quality, tab_help = st.tabs(t("tabs"))
 
 with tab_guided:
-    st.subheader("Construir una consulta sin escribir SPARQL")
+    st.subheader(t("guided_header"))
     c1, c2 = st.columns(2)
     with c1:
-        label = st.selectbox("¿Qué quieres consultar?", list(QUERY_TYPES))
-        kind = QUERY_TYPES[label]
-        doc_choice = st.selectbox("Documento", ["Todos los documentos"] + [d for d, _ in documents])
-        doc_id = None if doc_choice == "Todos los documentos" else doc_choice
-        limit = st.number_input("Máximo de resultados", min_value=10, max_value=5000, value=250, step=10)
+        kind = st.selectbox(t("what_query"), list(QUERY_TYPES),
+                            format_func=lambda k: label_of(QUERY_TYPES, k), key=lkey("guided_kind", list(QUERY_TYPES)))
+        if kind not in QUERY_TYPES:
+            kind = next(iter(QUERY_TYPES))
+        doc_options = [None] + [d for d, _ in documents]
+        doc_id = st.selectbox(t("document"), doc_options,
+                              format_func=lambda d: t("all_documents") if d is None else d,
+                              key=lkey("guided_doc", doc_options))
+        if doc_id not in doc_options:
+            doc_id = None
+        limit = st.number_input(t("max_results"), min_value=10, max_value=5000, value=250, step=10)
     act_type = office_type = None
     require_known = False
     with c2:
         if kind in {"participants", "jurisdictions"}:
-            act_label = st.selectbox("Tipo de acto", list(ACT_TYPES))
-            act_type = ACT_TYPES[act_label]
+            act_type = st.selectbox(t("act_type"), list(ACT_TYPES),
+                                    format_func=lambda k: label_of(ACT_TYPES, k), key=lkey("guided_act_type", list(ACT_TYPES)))
+            if act_type not in ACT_TYPES:
+                act_type = None
         if kind == "offices":
-            office_label = st.selectbox("Tipo de oficio", list(OFFICE_TYPES))
-            office_type = OFFICE_TYPES[office_label]
+            office_type = st.selectbox(t("office_type"), list(OFFICE_TYPES),
+                                       format_func=lambda k: label_of(OFFICE_TYPES, k), key=lkey("guided_office_type", list(OFFICE_TYPES)))
+            if office_type not in OFFICE_TYPES:
+                office_type = None
         if kind in {"appeals", "decisions", "jurisdictions", "sanctions", "representation",
                     "legal_arrangements", "legal_arguments"}:
-            require_known = st.checkbox("Mostrar solo casos con la relación identificada")
+            require_known = st.checkbox(t("only_known"))
         if kind == "participants":
-            st.info("`hasParticipant` puede referirse a personas o instituciones; el rol fino se modela aparte.")
+            st.info(t("info_participants"))
         if kind == "concepts":
-            st.info("LeCO distingue el concepto histórico del uso concreto del concepto en un texto.")
-        if kind == "jurisdictions" and not act_type and source == "Afirmado":
-            st.warning("Con \"Todos\" los tipos de acto, esta consulta filtra por leco:JurisdictionalAct, que solo se asigna directamente vía razonamiento OWL/RDFS. En el grafo Afirmado no devolverá resultados salvo que elijas un tipo de acto específico o cambies a Razonado.")
-        if kind == "act_types" and source == "Afirmado":
-            st.warning("Para jerarquías de actos, el grafo Razonado suele ser más completo.")
+            st.info(t("info_concepts"))
+        if kind == "jurisdictions" and not act_type and source == "asserted":
+            st.warning(t("warn_jurisdictions"))
+        if kind == "act_types" and source == "asserted":
+            st.warning(t("warn_act_types"))
 
-    use_named_graph = bool(doc_id and source == "Afirmado")
+    use_named_graph = bool(doc_id and source == "asserted")
     graph_uri = doc_graphs.get(doc_id) if use_named_graph else None
     query = make_guided_query(
         kind,
@@ -459,14 +690,14 @@ with tab_guided:
         require_known=require_known,
     )
 
-    if source == "Razonado" and doc_id:
-        st.caption("En el grafo razonado el filtro documental se aplica por prefijo URI, porque el razonamiento no conserva named graphs.")
+    if source == "reasoned" and doc_id:
+        st.caption(t("reasoned_doc_filter"))
 
     b1, b2 = st.columns([1, 4])
     with b1:
-        execute = st.button("Consultar", type="primary")
+        execute = st.button(t("run_query"), type="primary")
     with b2:
-        show_query = st.checkbox("Ver SPARQL generado")
+        show_query = st.checkbox(t("show_sparql"))
     if show_query:
         st.code(query, language="sparql")
 
@@ -474,11 +705,11 @@ with tab_guided:
         try:
             target = dataset if use_named_graph else active
             df = result_to_df(target.query(query))
-            st.success(f"{len(df):,} resultado(s).")
+            st.success(t("n_results", n=f"{len(df):,}"))
             if not df.empty:
                 st.dataframe(abbreviate_df(df), width="stretch", hide_index=True)
                 st.download_button(
-                    "Descargar resultados CSV",
+                    t("download_results_csv"),
                     df.to_csv(index=False).encode("utf-8-sig"),
                     f"leco_{kind}.csv",
                     "text/csv",
@@ -487,84 +718,97 @@ with tab_guided:
             st.exception(exc)
 
 with tab_sparql:
-    st.subheader("Editor SPARQL")
+    st.subheader(t("sparql_header"))
     queries = saved_queries()
-    selected = st.selectbox("Consulta guardada", ["Nueva"] + list(queries))
+    saved_options = [None] + list(queries)
+    selected = st.selectbox(t("saved_query"), saved_options,
+                            format_func=lambda q: t("new_query") if q is None else q,
+                            key=lkey("sparql_saved", saved_options))
+    if selected not in queries:  # None, or a stale label handed back by the browser
+        selected = None
     default = PREFIXES + "\nSELECT * WHERE { ?s ?p ?o . } LIMIT 100"
     if "sparql_selected" not in st.session_state:
         st.session_state.sparql_selected = None
     if "sparql_editor" not in st.session_state:
         st.session_state.sparql_editor = default
     if selected != st.session_state.sparql_selected:
-        st.session_state.sparql_editor = default if selected == "Nueva" else queries[selected]
+        st.session_state.sparql_editor = default if selected is None else queries[selected]
         st.session_state.sparql_selected = selected
     text = st.text_area("SPARQL", key="sparql_editor", height=340)
-    if st.button("Ejecutar SPARQL"):
+    if st.button(t("run_sparql")):
         try:
             result = active.query(text)
             if getattr(result, "type", None) in {"CONSTRUCT", "DESCRIBE"}:
                 ttl = result.graph.serialize(format="turtle")
                 st.code(ttl[:20000], language="turtle")
-                st.download_button("Descargar Turtle", ttl, "leco_result.ttl", "text/turtle")
+                st.download_button(t("download_turtle"), ttl, "leco_result.ttl", "text/turtle")
             else:
                 df = result_to_df(result)
-                st.success(f"{len(df):,} fila(s).")
+                st.success(t("n_rows", n=f"{len(df):,}"))
                 st.dataframe(abbreviate_df(df), width="stretch", hide_index=True)
-                st.download_button("Descargar CSV", df.to_csv(index=False).encode("utf-8-sig"), "leco_result.csv", "text/csv")
+                st.download_button(t("download_csv"), df.to_csv(index=False).encode("utf-8-sig"), "leco_result.csv", "text/csv")
         except Exception as exc:
             st.exception(exc)
 
 with tab_entity:
-    st.subheader("Buscar por nombre")
+    st.subheader(t("search_header"))
     term = st.text_input(
-        "Nombre o etiqueta (persona, institución, oficio, concepto...)",
+        t("search_label"),
         key="entity_search_term",
-        placeholder="Juan de Pineda, Cabildo, escribano...",
+        placeholder=t("search_placeholder"),
     )
     if "entity_search_selected" not in st.session_state:
         st.session_state.entity_search_selected = None
     if term:
         matches = search_entities(active, term, 100)
         if matches.empty:
-            st.info("Sin coincidencias.")
+            st.info(t("no_matches"))
         else:
-            options = {"— elegir de los resultados —": None}
+            labels = {None: None}
             for row in matches.itertuples(index=False):
                 type_short = abbreviate(row.type) if row.type else "?"
-                options[f"{row.label} ({type_short}) — {local_name(row.entity)}"] = row.entity
-            picked = st.selectbox("Resultados", list(options), key="entity_search_picked")
-            if picked != st.session_state.entity_search_selected and options[picked]:
-                st.session_state["entity_uri_input"] = options[picked]
+                labels.setdefault(row.entity, f"{row.label} ({type_short}) — {local_name(row.entity)}")
+            picked = st.selectbox(
+                t("results"), list(labels),
+                format_func=lambda uri: t("pick_result") if uri is None else labels[uri],
+                key=lkey("entity_search_picked", list(labels)),
+            )
+            if picked not in labels:
+                picked = None
+            if picked != st.session_state.entity_search_selected and picked:
+                st.session_state["entity_uri_input"] = picked
             st.session_state.entity_search_selected = picked
             st.dataframe(
                 abbreviate_df(matches.rename(columns={"entity": "uri"})),
                 width="stretch", hide_index=True,
             )
 
-    st.subheader("Explorar una URI")
+    st.subheader(t("explore_header"))
     uri = st.text_input(
-        "URI de una persona, institución, acto, oficio, concepto o segmento",
+        t("uri_label"),
         key="entity_uri_input",
         placeholder="https://w3id.org/leco/data/...",
     )
     if uri:
         df = entity_relations(active, uri.strip())
         if df.empty:
-            st.warning("La URI no tiene relaciones en el grafo seleccionado.")
+            st.warning(t("uri_no_relations"))
         else:
-            df["predicado"] = df["predicado"].map(abbreviate)
-            df["valor"] = df["valor"].map(abbreviate)
+            df["predicate"] = df["predicate"].map(abbreviate)
+            df["value"] = df["value"].map(abbreviate)
+            df = df.rename(columns={
+                "direction": t("col_direction"),
+                "predicate": t("col_predicate"),
+                "value": t("col_value"),
+            })
             st.dataframe(df, width="stretch", hide_index=True)
 
 with tab_quality:
-    st.subheader("Deuda de completitud QUALITY")
-    st.caption(
-        "Advertencias sh:Warning del perfil QUALITY sobre build/tei_legal_curated (capa final vigente). "
-        "No bloquean CORE: expresan incompletitud evidencial documentada, no errores. Ver QUALITY.md §3."
-    )
+    st.subheader(t("quality_header"))
+    st.caption(t("quality_caption"))
     if not QUALITY_SUMMARY.exists():
         st.info(
-            "No se encontró build/shacl_quality_legal_analysis_summary.csv. Generalo con:\n\n"
+            t("quality_missing") + "\n\n"
             "```\npython scripts/tei_to_rdf.py build/tei_legal_curated --all "
             "--output-dir build/rdf_legal_curated --validate --shacl-profile quality "
             "--report-dir build/shacl_reports_quality_legal\n"
@@ -575,73 +819,63 @@ with tab_quality:
         )
     else:
         summary = load_csv(QUALITY_SUMMARY)
-        st.metric("Advertencias QUALITY documentadas", int(summary["count"].sum()))
+        st.metric(t("quality_metric"), int(summary["count"].sum()))
 
+        quality_docs = [None] + sorted(summary["document"].unique())
+        quality_paths = [None] + sorted(summary["result_path"].dropna().unique())
         qc1, qc2 = st.columns(2)
         with qc1:
             doc_choice = st.selectbox(
-                "Documento", ["Todos"] + sorted(summary["document"].unique()), key="quality_doc_filter"
+                t("document"), quality_docs,
+                format_func=lambda d: t("all_m") if d is None else d,
+                key=lkey("quality_doc_filter", quality_docs),
             )
+            if doc_choice not in quality_docs:
+                doc_choice = None
         with qc2:
             path_choice = st.selectbox(
-                "Propiedad (result_path)",
-                ["Todas"] + sorted(summary["result_path"].dropna().unique()),
-                key="quality_path_filter",
+                t("property"), quality_paths,
+                format_func=lambda p: t("all_f") if p is None else p,
+                key=lkey("quality_path_filter", quality_paths),
             )
+            if path_choice not in quality_paths:
+                path_choice = None
 
         view = summary
-        if doc_choice != "Todos":
+        if doc_choice is not None:
             view = view[view["document"] == doc_choice]
-        if path_choice != "Todas":
+        if path_choice is not None:
             view = view[view["result_path"] == path_choice]
 
         st.dataframe(
             view.sort_values("count", ascending=False), width="stretch", hide_index=True
         )
 
-        st.caption("Patrones más frecuentes en todo el corpus (sin aplicar los filtros de arriba):")
+        st.caption(t("top_patterns"))
         by_path = summary.groupby("result_path", dropna=False)["count"].sum().sort_values(ascending=False)
-        by_path.index = [str(i) if pd.notna(i) else "(sin resultPath)" for i in by_path.index]
+        by_path.index = [str(i) if pd.notna(i) else t("no_result_path") for i in by_path.index]
         st.bar_chart(by_path)
 
         st.download_button(
-            "Descargar resumen CSV",
+            t("download_summary_csv"),
             summary.to_csv(index=False).encode("utf-8-sig"),
             "leco_quality_debt_summary.csv",
             "text/csv",
         )
 
-        with st.expander("Ver casos individuales (detalle)"):
+        with st.expander(t("detail_expander")):
             if QUALITY_DETAIL.exists():
                 detail = load_csv(QUALITY_DETAIL)
-                if doc_choice != "Todos":
+                if doc_choice is not None:
                     detail = detail[detail["document"] == doc_choice]
-                if path_choice != "Todas":
+                if path_choice is not None:
                     detail = detail[detail["result_path"] == path_choice]
                 st.dataframe(
                     detail[["document", "focus_node", "result_path", "message"]],
                     width="stretch", hide_index=True,
                 )
             else:
-                st.caption("build/shacl_quality_legal_analysis.csv no encontrado.")
+                st.caption(t("detail_missing"))
 
 with tab_help:
-    st.markdown("""
-### Consulta guiada
-Genera SPARQL automáticamente. **Ver SPARQL generado** permite documentar o aprender la consulta sin obligar a escribirla.
-
-### Afirmado vs. razonado
-**Afirmado** contiene el grafo materializado del corpus. **Razonado** añade consecuencias OWL/RDFS; por ejemplo, una `Appeal` puede recuperarse como `JurisdictionalAct` si LeCO define esa jerarquía.
-
-### Filtro por documento
-En el grafo afirmado se usa el named graph del documento. En el razonado se usa el prefijo URI documental porque el cierre OWL-RL se materializó en un grafo unión.
-
-### Buscar por nombre
-En "Explorar entidad" podés buscar por etiqueta (nombre de persona, institución, oficio, concepto...) antes de necesitar la URI exacta. Elegir un resultado carga su URI abajo automáticamente.
-
-### Pestaña Calidad
-Muestra las advertencias `sh:Warning` del perfil QUALITY ya documentadas en `QUALITY.md` §3 — incompletitud evidencial aceptada, no errores de conversión. Se regenera con `scripts/analyze_shacl_reports.py`.
-
-### Advertencia historiográfica
-Una celda vacía puede ser una incompletitud deliberadamente conservada por QUALITY, no necesariamente un error.
-""")
+    st.markdown(t("help"))
